@@ -26,14 +26,14 @@ Cada push a `main` publica el sitio en Cloudflare Pages, con el flujo [`publicar
 
 ## Páginas
 
-Son 44, todas en la raíz del proyecto.
+Son 43, todas en la raíz del proyecto.
 
 | Sección | Archivos |
 |---|---|
 | Home | `index.html` |
 | Servicios (8) | `estrategia-y-consultoria`, `diseno-de-experiencia`, `desarrollo-de-soluciones-digitales`, `integraciones-y-apis`, `inteligencia-artificial-y-datos`, `pagos-y-open-finance`, `evolucion-de-equipos-de-producto`, `staffing` |
 | Industrias (6) | `banca-y-pagos`, `seguros`, `salud-e-isapres`, `afp-y-cajas-de-compensacion`, `transporte-y-energia`, `otras-industrias` |
-| Casos (12) | `casos` y 11 páginas `caso-*` |
+| Casos (11) | `casos` y 10 páginas `caso-*` |
 | Productos (2) | `10pay`, `10open` |
 | Conocimiento (9) | `conocimiento`, `blog`, `articulo-billeteras-digitales-y-agentes`, `estudios`, `estudio-de-billeteras-digitales`, `eventos`, `webinars`, `podcast-d-coding`, `glosario-de-medios-de-pago` |
 | Empresa (6) | `sobre-continuum`, `ecosistema-y-alianzas`, `partners`, `trabaja-con-nosotros`, `contacto`, `privacidad` |
@@ -83,7 +83,7 @@ Para ver el recorrido otra vez, abre <http://localhost:4321/index.html?recorrido
 
 ## Cambios frecuentes
 
-**Poner la foto de quien da un testimonio.** Hoy se muestran sus iniciales. Reemplaza:
+**Poner la foto de quien da un testimonio.** Quienes aún no tienen foto muestran sus iniciales. Reemplaza:
 
 ```html
 <span class="retrato" aria-hidden="true">AV</span>

@@ -125,7 +125,8 @@ html{overflow-anchor:none}
 .caso{transition:transform .9s var(--barrido),visibility .9s}
 @media (prefers-reduced-motion:no-preference){
   .js .clientes_frente{position:sticky;top:var(--tope,0)}
-  .js .clientes_frente::after{content:"";position:absolute;left:0;right:0;top:100%;height:100svh;background:var(--blanco)}
+  .js .clientes_frente::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:100svh;background:var(--blanco)}
+  .js .casos_pie{position:absolute;z-index:1;left:0;right:0;top:calc(100% + var(--miniaturas,0px))} /* bajo las miniaturas */
   .js .clientes.es-cubierta .clientes_frente{visibility:hidden}
   .js .casos_recorrido{margin-top:calc(var(--base,0px)*-1);height:var(--largo,500svh);pointer-events:none}
   .js .casos_ancla{top:var(--crece,0)}
@@ -333,14 +334,14 @@ html{overflow-anchor:none}
 }
 
 /* ---------- Contacto ---------- */
-.contacto_medusa{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 18%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 18%,#000 78%,transparent 100%);mask-composite:intersect;transform-origin:70% 35%;animation:nada 10s cubic-bezier(.45,0,.35,1) infinite,vaiven 21s ease-in-out infinite alternate}
+/* la medusa es más alta que la sección: el encuadre sube desde la punta de los tentáculos hasta la cabeza y vuelve. En celular también se corre hacia el lado */
+.contacto_medusa{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 88%,transparent 100%);mask-composite:intersect;animation:recorre 16s ease-in-out infinite alternate}
 /* el video va sobre la foto y aparece cuando ya está corriendo */
-.contacto_medusa.is-video{visibility:hidden;opacity:0;animation:none;transition:opacity 1.2s var(--suave)}
+.contacto_medusa.is-video{visibility:hidden;opacity:0;transition:opacity 1.2s var(--suave)}
 .contacto.es-animado .contacto_medusa.is-video{visibility:visible;opacity:1}
 .contacto.es-animado img.contacto_medusa{opacity:0;visibility:hidden;transition:opacity 1.2s var(--suave),visibility 0s 1.2s}
 @media (max-width:760px){.contacto.es-animado .contacto_medusa.is-video{opacity:.5}}
-@keyframes nada{0%,100%{translate:0 0;scale:1.03 1.03}30%{translate:0 -.875rem;scale:1.042 1.02}60%{translate:0 -1.25rem;scale:1.028 1.04}}
-@keyframes vaiven{from{rotate:-.6deg}to{rotate:.6deg}}
+@keyframes recorre{0%,6%{object-position:100% 100%}94%,100%{object-position:62% 0}}
 
 /* ---------- Bloques que aparecen con el scroll ---------- */
 .js [data-aparecer]{opacity:0;transform:translateY(2.5rem);transition:opacity .9s var(--suave),transform .9s var(--suave)}

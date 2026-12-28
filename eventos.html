@@ -133,14 +133,34 @@
     <div class="dupla_textos"><h2 class="titulo">Lecture and beer<span class="punto">.</span></h2><p class="dupla_parrafo">Cada cierto tiempo abrimos nuestra oficina para conversar sobre un tema, con alguien que lo conoce de cerca y algo para tomar.</p><a href="sobre-continuum.html#cultura" class="enlace dupla_enlace">Conoce nuestra cultura<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div>
   </section>
 
+  <section id="inscripcion" class="seccion is-blanca" aria-label="Recibe invitaciones a nuestros eventos">
+    <div class="contenedor is-seccion">
+      <div class="encabezado"><h2 class="titulo">¿Quieres venir al próximo encuentro?<span class="titulo_bajada">Elige los temas que te interesan y te invitamos cuando haya fecha<span class="punto">.</span></span></h2></div>
+      <!-- PENDIENTE: conectar el envío (en Webflow, un Form Block). Mientras tanto paginas.js avisa que no está conectado -->
+      <form id="formulario" class="formulario" data-sin-envio>
+        <div class="campo"><label class="campo_nombre" for="nombre">Nombre y apellido</label><input class="campo_control" type="text" id="nombre" name="nombre" required autocomplete="name"></div>
+        <div class="campo"><label class="campo_nombre" for="correo">Correo</label><input class="campo_control" type="email" id="correo" name="correo" required autocomplete="email"></div>
+        <div class="campo"><label class="campo_nombre" for="empresa">Empresa <span class="campo_nota">(opcional)</span></label><input class="campo_control" type="text" id="empresa" name="empresa" autocomplete="organization"></div>
+        <div class="campo"><label class="campo_nombre" for="cargo">Cargo <span class="campo_nota">(opcional)</span></label><input class="campo_control" type="text" id="cargo" name="cargo" autocomplete="organization-title"></div>
+        <div class="campo is-ancho"><label class="campo_nombre" for="linkedin">Perfil de LinkedIn <span class="campo_nota">(opcional)</span></label><input class="campo_control" type="text" inputmode="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/tu-perfil" autocomplete="url"></div>
+        <fieldset class="campo is-ancho campo_temas"><legend class="campo_nombre">Temas que te interesan <span class="campo_nota">(puedes elegir varios)</span></legend><div class="temas"><label class="tema"><input type="checkbox" name="temas" value="Pagos y billeteras"><span>Pagos y billeteras</span></label><label class="tema"><input type="checkbox" name="temas" value="Finanzas abiertas"><span>Finanzas abiertas</span></label><label class="tema"><input type="checkbox" name="temas" value="Inteligencia artificial"><span>Inteligencia artificial</span></label><label class="tema"><input type="checkbox" name="temas" value="Producto y diseño"><span>Producto y diseño</span></label><label class="tema"><input type="checkbox" name="temas" value="Equipos y forma de trabajo"><span>Equipos y forma de trabajo</span></label><label class="tema"><input type="checkbox" name="temas" value="Seguros e insurtech"><span>Seguros e insurtech</span></label><label class="tema"><input type="checkbox" name="temas" value="Tecnología y arquitectura"><span>Tecnología y arquitectura</span></label></div></fieldset>
+        <div class="formulario_pie">
+          <label class="formulario_acepto"><input type="checkbox" name="acepto" required><span>Acepto que Continuum use estos datos para responderme, según su <a href="privacidad.html">política de privacidad</a>.</span></label>
+          <button type="submit" class="boton">Avísame<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></button>
+        </div>
+        <p class="formulario_aviso" role="status"></p>
+      </form>
+    </div>
+  </section>
+
   <section id="contacto" class="contacto" data-brillo aria-label="Contacto">
     <img class="contacto_medusa" src="assets/marca/medusa.jpg" alt="" loading="lazy">
     <video class="contacto_medusa is-video" data-src="assets/marca/medusa.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="brillo is-verde" aria-hidden="true"></div>
     <div class="brillo is-azul" aria-hidden="true"></div>
     <div class="contenedor is-contacto">
-      <div class="encabezado is-oscuro"><h2 class="titulo">¿Quieres venir al próximo encuentro?<span class="titulo_bajada">Escríbenos y te avisamos cuando tengamos fecha<span class="punto">.</span></span></h2></div>
-      <a href="contacto.html" class="boton">Avísame<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+      <div class="encabezado is-oscuro"><h2 class="titulo">¿Quieres organizar algo con nosotros?<span class="titulo_bajada">Conversemos sobre una charla, un panel o un taller<span class="punto">.</span></span></h2></div>
+      <a href="contacto.html" class="boton">Conversemos<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
     </div>
   </section>
   </main>
@@ -168,5 +188,6 @@
   <script defer src="js/efectos.js"></script>
   <script defer src="js/figuras.js"></script>
   <script defer src="js/servicio.js"></script>
+  <script defer src="js/paginas.js"></script>
 </body>
 </html>

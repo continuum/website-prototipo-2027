@@ -298,7 +298,7 @@
   if (!$('.casos')) return; /* lo que sigue es solo de la Home */
 
   /* ---------- Casos: miniaturas que crecen a pantalla completa y un slider que mueve el scroll ---------- */
-  var recorrido = $('.casos_recorrido'), frente = $('.clientes_frente'), titulo = $('.banda.is-invade');
+  var recorrido = $('.casos_recorrido'), frente = $('.clientes_frente'), titulo = $('.banda.is-invade'), pie = $('.casos_pie');
   var caja = $('.casos'), casos = $$('.caso', caja), actual = 0;
   var fondos = casos.map(function (c) { return $('.caso_fondo', c); }), sellos = casos.map(function (c) { return $('.caso_sello', c); });
   /* Recorrido, en altos de pantalla: lo que tarda en crecer, cada paso de un caso al siguiente y la pausa del último */
@@ -398,6 +398,8 @@
       linea.style.opacity = tramo(g, .12, .5).toFixed(3);
       linea.style.transform = g >= 1 ? '' : 'translate(' + (m0.x * (1 - g)).toFixed(1) + 'px,' + (m0.y * (1 - g) + h0 - M.franja * z0 * tramo(g, .12, 1) - M.al + M.franja).toFixed(1) + 'px) scaleX(' + z0.toFixed(4) + ')';
       controles.style.opacity = tramo(g, .88, 1).toFixed(3);
+      /* el enlace a todos los casos acompaña a las miniaturas: apenas crecen, se va */
+      pie.style.opacity = (1 - tramo(g, 0, .2)).toFixed(3); pie.style.visibility = g > .2 ? 'hidden' : '';
       if (Math.round(s) !== actual) verCaso(Math.round(s));
     };
     /* Miniaturas alineadas con el texto: cuatro en fila, o dos por fila en celular */
@@ -405,10 +407,11 @@
       var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
       var util = $('.logos', frente).getBoundingClientRect(), cols = innerWidth <= 760 ? 2 : 4, aire = (cols === 2 ? .75 : 1.5) * rem;
       var izq = util.left, w = (util.width - aire * (cols - 1)) / cols, h = w * (w < 220 ? .74 : .62), filas = Math.ceil(casos.length / cols);
+      var bajo = aire + pie.offsetHeight; /* el enlace, bajo las miniaturas */
       /* si sobra alto en la pantalla, las miniaturas lo aprovechan */
-      var sobra = alto() - cabecera.offsetHeight - titulo.offsetHeight - 24 - frente.offsetHeight - 2.5 * rem - (filas - 1) * aire;
+      var sobra = alto() - cabecera.offsetHeight - titulo.offsetHeight - 24 - frente.offsetHeight - bajo - (filas - 1) * aire;
       h = Math.max(h, Math.min(w * .95, sobra / filas));
-      var bloque = filas * h + (filas - 1) * aire + 2.5 * rem;
+      var bloque = filas * h + (filas - 1) * aire + bajo;
       var tope = Math.min(alto() - frente.offsetHeight - bloque, cabecera.offsetHeight + titulo.offsetHeight + 24);
       /* si del título solo asomaría un resto bajo el menú, se esconde entero */
       if (tope - cabecera.offsetHeight < titulo.offsetHeight * .35) tope = Math.min(tope, cabecera.offsetHeight);
@@ -421,6 +424,7 @@
         return { textos: lugar(e.textos), metrica: lugar(e.metrica), cita: lugar(e.cita), logo: logo, alto: e.panel.offsetHeight, sello: sellos[i].offsetHeight };
       });
       frente.style.setProperty('--tope', tope + 'px');
+      frente.style.setProperty('--miniaturas', bloque - pie.offsetHeight + 'px');
       recorrido.style.setProperty('--base', M.base + 'px');
       recorrido.style.setProperty('--crece', M.al * CRECE + 2 + 'px');
       recorrido.style.setProperty('--largo', M.al * (1 + CRECE + PASO * (casos.length - 1) + PAUSA) + 'px');

@@ -257,12 +257,12 @@
     })();
     else dibujar = (function () { /* is-mosaico: por cuadros, la foto teñida del verde al azul sobre las luces de la portada */
       var css = getComputedStyle(zona), SOBRE = css.color;
-      var fotos = $$('.portada_foto', zona), titulo = $('.portada_titulo', zona), logo = $('.portada_logo', zona), caja = $('.portada_contenido', zona);
+      var fotos = $$('.portada_foto', zona), titulo = $('.portada_titulo', zona), caja = $('.portada_contenido', zona);
       /* de la sombra a la luz: [luz, r, g, b]. Cada foto va del verde al azul, de izquierda a derecha y un poco en diagonal, como las luces del fondo */
       var VERDE = [[0, 5, 22, 26], [.45, 0, 122, 66], [.78, 0, 202, 84], [1, 176, 244, 206]];
       var AZUL = [[0, 9, 15, 46], [.45, 28, 70, 210], [.78, 84, 128, 246], [1, 200, 214, 255]];
       var PASO = parseFloat(css.getPropertyValue('--paso')) / 100; /* dónde pasa de verde a azul, en partes del ancho de la portada */
-      /* dónde va la foto, desde la columna INI hasta la última. # es foto y . el color. Nunca pisa el título ni el logo */
+      /* dónde va la foto, desde la columna INI hasta la última. # es foto y . el color. Nunca pisa el título */
       var FORMAS = [
         ['..#.#####', '...######', '..#######', '...#.####', '....#####', '...#.####'],
         ['.#..#####', '...######', '..#######', '....#####', '...###.##', '.....####'],
@@ -307,13 +307,13 @@
         var filas = Math.ceil(alto / l - .02), i0 = -Math.ceil(x0 / l), i1 = Math.ceil((ancho - x0) / l), celdas = [], c, f;
         var rango = document.createRange(); rango.selectNodeContents(titulo);
         var largo = Math.max.apply(0, [].map.call(rango.getClientRects(), function (r) { return r.right; })) - titulo.getBoundingClientRect().left;
-        var sobra = Math.ceil((titulo.offsetHeight + l * .12) / l); /* filas que ocupa el título */
-        var fin = x0 + largo + l * .15, r = lienzo.getBoundingClientRect(), g = logo && logo.getBoundingClientRect(), conLogo = g && { x: g.right - r.left + l * .1, y: g.bottom - r.top + l * .1 };
+        var pie = parseFloat(getComputedStyle(titulo).marginBottom); /* en celular y tablet vertical: el aire bajo el título, que se repite arriba */
+        var sobra = Math.ceil((titulo.offsetHeight + pie * 2) / l); /* filas que ocupa el título */
+        var fin = x0 + largo + l * .15, y0 = m.top - lienzo.getBoundingClientRect().top + titulo.offsetTop - l * .12, y1 = y0 + titulo.offsetHeight + l * .24; /* alto que ocupa el título, con un poco de aire */
         for (f = 0; f < filas; f++) for (c = i0; c < i1; c++) {
           var X = x0 + c * l, Y = alto - (f + 1) * l, si;
-          if (n === 14) si = c > INI + 8 || (c >= INI && FORMAS[forma][(filas - 1 - f) % 6].charAt(c - INI) === '#') && !(f < sobra && X < fin);
+          if (n === 14) si = c > INI + 8 || (c >= INI && FORMAS[forma][(filas - 1 - f) % 6].charAt(c - INI) === '#') && !(Y < y1 && Y + l > y0 && X < fin);
           else si = f > sobra || f === sobra && BORDES[forma].charAt((c + 10) % 10) === '#';
-          if (conLogo && X < conLogo.x && Y < conLogo.y) si = false;
           celdas.push({ x: X, y: Y, c: c, f: f, foto: si, orden: n === 14 ? (i1 - 1 - c) / (i1 - INI) : (filas - 1 - f) / filas });
         }
         var izq = n === 14 ? x0 + INI * l : 0;
@@ -337,7 +337,7 @@
       }
       var medida = '';
       return function (dt) {
-        var esta = [logo && logo.offsetWidth, ancho, alto, titulo.offsetHeight, titulo.offsetWidth, lienzo.width].join();
+        var esta = [ancho, alto, titulo.offsetHeight, titulo.offsetWidth, lienzo.width].join();
         if (esta !== medida) { medida = esta; plano = trazar(); listas = []; }
         var nueva = encuadre(va), l = plano.l, varias = fotos.length > 1, sigue = (va + 1) % fotos.length;
         if (nueva) lista += dt;

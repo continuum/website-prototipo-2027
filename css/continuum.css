@@ -154,7 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- Clientes ---------- */
 .clientes{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;color:var(--tinta)}
-.clientes_frente{position:relative;padding-top:4.5rem;background:var(--blanco)}
+.clientes_frente{position:relative;padding-top:4.5rem;padding-bottom:1.5rem;background:var(--blanco)}
 .clientes_frente > .contenedor{width:calc(100% - 3rem)}
 .metricas{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:3.5rem -2.5rem 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .metricas_celda{position:relative;display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:2.75rem 1.5rem;border-left:1px solid var(--linea);text-align:center}
@@ -162,7 +162,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .metricas_numero{font-size:4rem;line-height:1;font-weight:700;letter-spacing:-.04em}
 .metricas_signo{margin-right:.04em;font-size:.6em;font-weight:400;vertical-align:.3em}
 .logos{padding:2.5rem 0;overflow:hidden}
-.casos_intro{padding-bottom:1.75rem;font-size:1.5rem;line-height:1.3;font-weight:500;letter-spacing:-.025em}
+/* título de los casos: un renglón de la retícula, más liviano que los títulos de sección */
+.casos_intro{margin:0 -2.5rem;padding:1.5rem 2.5rem;border-top:1px solid var(--linea)}
+.casos_intro .titulo{font-size:2rem;font-weight:500}
 .logos_pista,.logos_grupo{display:flex;width:max-content}
 .logos_item{flex:none;display:flex;align-items:center;justify-content:center;width:10.5rem;height:4rem;margin-right:1.5rem}
 .logos_imagen{width:auto;height:auto;max-width:8.5rem;max-height:2.125rem;opacity:.55}
@@ -194,6 +196,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .caso_leyenda{max-width:23.75rem;font-size:.9375rem;line-height:1.5;color:var(--linea-2)}
 .caso_cita{position:absolute;left:50%;right:0;bottom:0;height:var(--franja);display:flex;flex-direction:column;justify-content:space-between;gap:1rem;padding:2rem calc(max(1.5rem,50% - 41rem) + 2.5rem) 2rem 2.5rem;background:rgba(11,15,28,.34)}
 .caso_frase{font-size:clamp(1.125rem,1.45vw,1.375rem);line-height:1.35;font-weight:500;letter-spacing:-.02em;color:#fff;text-wrap:pretty}
+/* con espacio de sobra, la cita se lee de lejos */
+@media (min-width:1101px) and (min-height:50rem){
+  .casos{--franja:18.5rem}
+  .caso_frase{font-size:clamp(1.375rem,1.8vw,1.75rem);line-height:1.28;letter-spacing:-.03em}
+  .caso_autor .retrato{width:4rem;height:4rem;font-size:1.25rem}
+}
 .caso_autor{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:center}
 .caso_nombre{align-self:end;font-size:1rem;font-weight:700}
 .caso_cargo{align-self:start;font-size:.875rem;color:var(--gris-300)}
@@ -302,7 +310,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* explorar: la única salida a Conocimiento, una franja de lado a lado */
 .explorar{display:flex;align-items:center;gap:.75rem;margin:-3rem -2.5rem 0;padding:0 2.5rem;border-bottom:1px solid var(--linea);font-size:1.125rem;font-weight:600;letter-spacing:-.02em}
-.seccion.is-conocimiento{padding-top:7rem}
 
 /* ---------- Contacto ---------- */
 .contacto{position:relative;isolation:isolate;overflow:hidden;padding:5.5rem 1.5rem 9.5rem;background:var(--noche)}
@@ -376,7 +383,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .banda,.banda.is-invade{padding-left:2.5rem}
   .banda{margin-bottom:1.75rem}
 
-  .clientes_frente{padding-top:3.5rem}
+  .clientes_frente{padding-top:3.5rem;padding-bottom:1rem}
   .metricas,.servicios,.partners,.articulos{margin-left:-1rem;margin-right:-1rem}
   .metricas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .metricas_celda{padding:1.75rem .5rem}
@@ -390,7 +397,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   .caso_parrafo{font-size:1.0625rem}
   .caso_metrica{height:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12)}
   .caso_numero{font-size:2.25rem}
-  .casos_intro{padding-bottom:1.25rem;font-size:1.25rem}
+  .casos_intro{margin:0 -1rem;padding:1.125rem 1rem}
+  .casos_intro .titulo{font-size:1.5rem}
   .casos_ver{order:3;margin:0 0 0 .5rem;font-size:.875rem}
   .caso_logo{height:1.75rem;margin:0 0 -.5rem}
   .retrato{width:2.75rem;height:2.75rem;font-size:.9375rem}
@@ -480,14 +488,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .portada.is-mosaico::before,.portada.is-mosaico::after{content:"";position:absolute;left:0;top:0;z-index:-2;border-radius:50%;pointer-events:none}
 .portada.is-mosaico::before{width:50rem;height:50rem;margin:-25rem 0 0 -25rem;background:radial-gradient(closest-side,rgba(0,202,84,.24),transparent);transform:translate(var(--x,14rem),var(--y,20rem));transition:transform 1.4s var(--suave)}
 .portada.is-mosaico::after{width:60rem;height:60rem;margin:-30rem 0 0 -30rem;background:radial-gradient(closest-side,rgba(28,70,210,.34),transparent);transform:translate(var(--x2,58rem),var(--y2,16rem));transition:transform 2.4s var(--suave)}
-.is-mosaico .portada_titulo{align-self:end;max-width:calc(6.9*var(--cuadro));margin:0 0 -.186em -.05em;font-size:min(4.6vw,4.125rem);line-height:1;text-wrap:balance}
+.is-mosaico .portada_titulo{align-self:end;max-width:calc(6.9*var(--cuadro));margin:0 0 1.5rem -.05em;font-size:min(4.6vw,4.125rem);line-height:1;text-wrap:balance}
 .portada.is-mosaico.is-alta{--filas:6}
 .is-alta .portada_titulo{max-width:calc(7.2*var(--cuadro));font-size:min(4.3vw,3.9rem);line-height:1.04;letter-spacing:-.045em}
-.is-mosaico :is(.portada_logo,.portada_titulo){grid-area:1/1}
-.contenedor.portada_contenido:has(.portada_logo){grid-template-rows:1fr auto;row-gap:1.75rem}
-.is-mosaico .portada_logo + .portada_titulo{grid-area:2/1}
-.portada_logo{align-self:end;justify-self:start;width:auto;height:auto;max-width:15rem;max-height:3.5rem;object-fit:contain;object-position:left}
-.portada_logo.is-texto{font-size:2.25rem;line-height:1;font-weight:700;letter-spacing:-.04em}
+/* en computador el título va centrado en el alto; en celular y tablet vertical queda abajo, bajo la foto */
+@media (min-width:1101px),(min-width:761px) and (orientation:landscape){.is-mosaico .portada_titulo{align-self:center;margin-bottom:0}}
 .portada_marco{position:absolute;inset:4.875rem 0 0;z-index:-1;overflow:hidden}
 .portada_foto,.portada_cuadros{position:absolute;inset:0;width:100%;height:100%}
 .portada_marco:not(.es-cuadros) .portada_foto{left:50%;width:50%;mix-blend-mode:luminosity;opacity:.7}
@@ -506,9 +511,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Entrada: lo primero que se lee después del hero */
 .entrada{padding:5.5rem 1.5rem;background:var(--niebla);color:var(--tinta)}
 .entrada_texto{font-size:clamp(1.625rem,3.2vw,2.875rem);line-height:1.15;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+/* casos: el logo del cliente a la derecha de la presentación. Los archivos son blancos; aquí van en tinta */
+.contenedor.is-con-logo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5rem;align-items:center}
+.entrada_logo{width:auto;height:auto;max-width:12rem;max-height:3.5rem;filter:brightness(0);opacity:.85}
+.entrada_logo.is-texto{font-size:2.25rem;line-height:1;font-weight:700;letter-spacing:-.04em}
 
 /* Frentes de trabajo: la figura a la izquierda y los cuatro frentes a la derecha. El alto no cambia al pasar de uno a otro */
-.muestra{padding:0 1.5rem;background:var(--niebla);color:var(--tinta)}
+.muestra{position:relative;padding:0 1.5rem;background:var(--niebla);color:var(--tinta)}
 .contenedor.muestra_caja{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:clamp(30rem,70vh,42rem)}
 .muestra_escena{position:relative;margin-left:-2.5rem;border-top:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2)}
 .muestra_lista{counter-reset:muestra;display:flex;flex-direction:column;margin:0 -2.5rem 0 0;padding:0;list-style:none;border-left:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2)}
@@ -539,8 +548,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .testimonios{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border:0;background:var(--noche);color:#fff}
 .testimonio + .testimonio{border-color:rgba(255,255,255,.2)}
 .testimonio{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;height:clamp(34rem,82vh,46rem);padding:2.5rem}
-.testimonios_cabeza{grid-column:1/-1;padding:5.5rem max(4rem,50vw - 38.5rem) 3.5rem}
-.contenedor.muestra_cabeza{padding-top:1rem;padding-bottom:3.5rem}
+.testimonios_cabeza{grid-column:1/-1;padding:3rem max(4rem,50vw - 38.5rem)}
+.contenedor.muestra_cabeza{padding-top:3rem;padding-bottom:3rem}
 .testimonio:first-of-type{padding-left:max(4rem,50vw - 38.5rem)}
 .testimonio:nth-of-type(2){padding-right:max(4rem,50vw - 38.5rem)}
 /* la foto parte más abajo y se funde con el fondo: la cita queda arriba, sin tapar caras */
@@ -556,6 +565,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .testimonio_enlace:hover{color:var(--verde)}
 /* el renglón entero es el link */
 .testimonios_todos{grid-column:1/-1;display:flex;align-items:center;gap:.75rem;padding:0 max(4rem,50vw - 38.5rem);border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2);background-color:var(--noche);color:#fff;font-size:1.125rem;font-weight:600;letter-spacing:-.02em}
+.testimonios_todos.is-sobre-blanco{margin:0 -2.5rem;padding:0 2.5rem;border-color:var(--linea);background-color:transparent;color:var(--tinta)}
 
 .personas{grid-template-columns:repeat(3,minmax(0,1fr))}
 .persona{display:flex;flex-direction:column}
@@ -570,7 +580,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .persona_enlace{grid-area:1/2;padding:0}
 
 /* dos consultores: el retrato a la izquierda de cada uno y sus datos al lado, abajo */
-.seccion.is-consultores{padding-top:7rem;padding-bottom:7rem}
+.seccion.is-consultores{padding-bottom:7rem}
 .equipo_enlace{align-self:flex-start;padding:0;font-size:1.125rem}
 .personas.is-dos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .is-dos .persona{flex-direction:row}
@@ -613,8 +623,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   .is-mosaico .portada_marco{top:4.375rem} /* el menú es más bajo */
   .is-mosaico .portada_titulo{max-width:none;font-size:10vw}
   .is-alta .portada_titulo{font-size:8.2vw}
-  .portada_logo{max-width:10rem;max-height:2.5rem}
   .entrada{padding:3.5rem 1.5rem}
+  .contenedor.is-con-logo{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .entrada_logo{order:-1;justify-self:start;max-width:10rem;max-height:2.5rem}
   .contenedor.muestra_caja{display:block;height:auto}
   .muestra_escena{height:19rem;margin:0 -1rem}
   .muestra_lista{height:23.5rem;margin:0 -1rem;border-left:0}
@@ -623,7 +634,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .muestra_boton::before{left:1rem;top:1.2rem;font-size:.8125rem}
   .muestra_nombre{font-size:1.25rem}
   .muestra_detalle{margin-top:.375rem;padding:0 1rem 0 3.5rem;font-size:1rem}
-  .seccion.is-consultores{padding-top:4rem;padding-bottom:4.5rem}
+  .seccion.is-consultores{padding-bottom:4.5rem}
   .personas.is-dos{grid-template-columns:minmax(0,1fr)}
   .is-dos .persona_marco{aspect-ratio:1}
   .is-dos .persona_datos{padding:1rem}
@@ -639,10 +650,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   .pila_cuadro{height:1.625rem}
   .testimonio:nth-child(n){height:35rem;gap:1.75rem;padding:1.75rem 2.5rem}
   .testimonio_pie{grid-template-columns:auto 1fr}
-  .testimonios_cabeza{padding:4rem 2.5rem 2.5rem}
-  .contenedor.muestra_cabeza{padding-top:0;padding-bottom:2rem}
+  .testimonios_cabeza{padding:3rem 2.5rem}
   .testimonio_logo{height:1.875rem}
   .testimonios_todos{padding:0 2.5rem}
+  .testimonios_todos.is-sobre-blanco{margin:0 -1rem;padding:0 1rem}
   .testimonio_enlace{grid-area:3/1/4/3;justify-self:start;margin-top:1rem}
   .persona_marco{aspect-ratio:4/3}
   .persona_datos{padding:1.25rem 1rem 1.5rem}
@@ -694,7 +705,7 @@ html:has(.video[open]){overflow:hidden}
 .aliados{display:grid;margin:0 -2.5rem;padding:0;list-style:none}
 
 /* Cultura */
-.seccion.is-simple{padding-top:6.5rem;padding-bottom:0} /* título y bajada normales; el contenido llega al borde de la sección que sigue */
+.seccion.is-simple{padding-bottom:0} /* título y bajada normales; el contenido llega al borde de la sección que sigue */
 .valores{counter-reset:valor;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 -2.5rem;border-top:1px solid var(--linea-2)}
 .valor{counter-increment:valor;display:flex;flex-direction:column;min-height:17rem;padding:2rem 1.5rem 2.5rem 2.5rem}
 .valor + .valor{border-left:1px solid var(--linea-2)}
@@ -776,7 +787,6 @@ html:has(.video[open]){overflow:hidden}
   .cinta{--alto:24rem}
 }
 @media (max-width:760px){
-  .seccion.is-simple{padding-top:4rem}
   .valores{grid-template-columns:minmax(0,1fr);margin:0 -1rem}
   .valor{position:relative;min-height:0;padding:1.5rem 1rem 1.5rem 3.5rem}
   .valor::before{position:absolute;left:1rem;top:1.75rem;font-size:.8125rem}
@@ -826,9 +836,16 @@ html:has(.video[open]){overflow:hidden}
 .is-publico{object-position:40% 50%}.is-derecha{object-position:85% 50%}.is-bus{object-position:60% 50%}
 
 /* Secciones: is-pegada termina en su contenido; is-corrida no lleva título y parte en su contenido */
-.seccion.is-pegada{padding-top:6.5rem;padding-bottom:0}
+.seccion.is-pegada{padding-bottom:0}
 .seccion.is-corrida{padding-top:0}
-.seccion.is-pegada + .seccion.is-blanca:not(.is-corrida),.seccion.is-pegada + .seccion.is-clara:not(.is-corrida){padding-top:6.5rem}
+/* el aire sobre el título de una sección es el mismo que lo separa de su contenido (el gap de .is-seccion) */
+.seccion:not(.is-servicios):has(> .contenedor > .encabezado){padding-top:3rem}
+/* dos secciones seguidas del mismo color se separan con una línea, de riel a riel */
+:is(.entrada,.seccion.is-clara) + :is(.seccion.is-clara:not(.is-corrida),.muestra)::before,.seccion.is-blanca + .seccion.is-blanca:not(.is-corrida)::before{content:"";position:absolute;top:0;left:max(1.5rem,50% - 41rem);right:max(1.5rem,50% - 41rem);border-top:1px solid var(--linea-2)}
+/* el verde de Continuum con la retícula de las portadas, apenas visible */
+.seccion.is-verde{--cuadro:calc(min(82rem,100vw - 3rem)/14);--raya:rgba(11,15,28,.1);padding-bottom:3rem;
+  background:linear-gradient(90deg,var(--raya) 1px,transparent 1px) max(1.5rem,50% + var(--cuadro)/2 - 41rem) 0/var(--cuadro) 100%,linear-gradient(to top,var(--raya) 1px,transparent 1px) 0 100%/100% var(--cuadro),var(--verde)}
+.is-verde .punto{color:var(--blanco)}
 .seccion.is-noche .titulo{color:var(--hueso)}
 
 /* Renglones: nombre a la izquierda, texto a la derecha, de lado a lado */
@@ -850,12 +867,11 @@ html:has(.video[open]){overflow:hidden}
 .is-numerado .renglon::before{content:counter(renglon,decimal-leading-zero);position:absolute;left:2.5rem;top:2.35rem;font-family:var(--mono);font-size:.9375rem;font-weight:500;color:var(--verde-oscuro)}
 .is-frases .renglon:not(:has(.renglon_enlace)){display:block}
 .is-frases .renglon_detalle{font-size:1.5rem;line-height:1.35;letter-spacing:-.02em;color:var(--tinta)}
+/* casos: la lista en dos tercios y una foto del proyecto en el otro, de línea a línea */
+.lista-con-foto{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin:0 -2.5rem;border-top:1px solid var(--linea-2)}
+.lista-con-foto .renglones{margin:0;border-top:0}
+.lista_foto{width:100%;height:0;min-height:100%;object-fit:cover}
 
-/* Cuadros con enlace: servicios e industrias relacionadas */
-.cuadros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -2.5rem;border-top:1px solid var(--linea-2)}
-.cuadros.is-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cuadro{display:flex;align-items:center;gap:.75rem;padding:.75rem 2.5rem;font-size:1.125rem;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-.cuadro + .cuadro{border-left:1px solid var(--linea-2)}
 
 /* Clientes de cada industria */
 .clientela{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 -2.5rem;padding:0;list-style:none;border-top:1px solid var(--linea-2)}
@@ -892,7 +908,7 @@ html:has(.video[open]){overflow:hidden}
 .ficha_titulo{font-size:1.75rem;line-height:1.15;font-weight:700;letter-spacing:-.03em;text-wrap:balance}
 .ficha_dato{font-size:1rem;line-height:1.45;color:var(--gris-300)}
 .ficha_dato strong{color:var(--verde);font-weight:700}
-@media (min-width:761px){.ficha:first-child:last-child,.fichas:not(.es-filtrada) .ficha:first-child{grid-column:1/-1}.fichas:not(.es-filtrada) .ficha:first-child .ficha_enlace{height:36rem}.fichas:not(.es-filtrada) .ficha:first-child .ficha_titulo{font-size:2.75rem;line-height:1.08}.fichas:not(.es-filtrada) .ficha:first-child .ficha_textos{max-width:38rem}}
+@media (min-width:761px){.ficha:first-child:last-child,.fichas:not(.es-filtrada) .ficha:first-child,.fichas:not(.es-filtrada) .ficha:last-child:nth-child(even){grid-column:1/-1}.fichas:not(.es-filtrada) .ficha:first-child .ficha_enlace{height:36rem}.fichas:not(.es-filtrada) .ficha:first-child .ficha_titulo{font-size:2.75rem;line-height:1.08}.fichas:not(.es-filtrada) .ficha:first-child .ficha_textos{max-width:38rem}}
 
 
 .cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -2.5rem;padding:0;list-style:none;border-top:1px solid var(--linea-2)}
@@ -903,14 +919,6 @@ html:has(.video[open]){overflow:hidden}
 .cifra_leyenda{max-width:16rem;font-size:1.0625rem;line-height:1.45;color:var(--gris-700)}
 .resultado{max-width:52rem;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.3;font-weight:500;letter-spacing:-.03em;text-wrap:pretty}
 
-.siguiente{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;height:24rem;padding:3rem max(4rem,50vw - 38.5rem);color:#fff}
-.siguiente_foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale .9s var(--suave)}
-.siguiente::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(11,15,28,.62)}
-.siguiente:hover .siguiente_foto{scale:1.03}
-.siguiente_textos{display:flex;flex-direction:column;gap:.75rem;width:100%}
-.siguiente_nombre{font-size:1.125rem;font-weight:600;color:var(--verde)}
-.siguiente_titulo{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.1;font-weight:700;letter-spacing:-.035em}
-.siguiente .flecha,.siguiente .flecha_icono{width:2rem;height:2rem}
 
 /* Tarjetas: artículos y eventos */
 .tarjetas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -2.5rem;padding:0;list-style:none;border-top:1px solid var(--linea-2)}
@@ -973,6 +981,18 @@ a.tarjeta_enlace:hover .tarjeta_foto{scale:1.04}
 textarea.campo_control{resize:vertical}
 .campo_control.is-archivo{padding-top:.5rem;font-size:1rem}
 .campo_control::file-selector-button{margin-right:1rem;padding:.625rem 1.25rem;border:1px solid var(--tinta);border-radius:999px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+/* Temas: se pueden marcar varios. La casilla sigue ahí para el teclado y los lectores de pantalla */
+.campo_temas{min-width:0;margin:0;border-width:0 0 1px}
+.campo_temas legend{float:left;width:100%;padding:0}
+.temas{clear:both;display:flex;flex-wrap:wrap;gap:.75rem;padding:.5rem 0 .75rem}
+.tema{position:relative;display:block;cursor:pointer}
+.tema input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tema span{display:flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.5rem 1.125rem .5rem .875rem;border:1px solid var(--linea-2);font-size:1.0625rem;line-height:1.3;transition:background .2s,border-color .2s}
+.tema span::before{content:"";flex:none;width:.75rem;height:.75rem;border:1px solid var(--gris-700);transition:background .2s,border-color .2s}
+.tema input:checked + span{background:var(--verde);border-color:var(--verde);color:var(--noche);font-weight:600}
+.tema input:checked + span::before{background:var(--noche);border-color:var(--noche)}
+.tema input:focus-visible + span{outline:2px solid var(--azul);outline-offset:2px}
+@media (hover:hover){.tema:hover span{border-color:var(--tinta)}}
 .formulario_pie{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding:2rem 2.5rem 0}
 .formulario_acepto{display:flex;align-items:flex-start;gap:.75rem;max-width:34rem;font-size:1rem;line-height:1.5;color:var(--gris-700)}
 .formulario_acepto input{flex:none;width:1.25rem;height:1.25rem;margin:.125rem 0 0;accent-color:var(--verde-oscuro)}
@@ -1020,13 +1040,11 @@ textarea.campo_control{resize:vertical}
   .alianzas{grid-template-columns:repeat(2,minmax(0,1fr))}
   .alianza:nth-child(3){border-left:0}
   .alianza:nth-child(n+3){border-top:1px solid var(--linea-2)}
-  .cuadro{padding:.75rem 1.5rem}
 }
 @media (max-width:760px){
   .entrada_detalle{font-size:1.0625rem}
-  .seccion.is-pegada,.seccion.is-pegada + .seccion.is-blanca:not(.is-corrida),.seccion.is-pegada + .seccion.is-clara:not(.is-corrida){padding-top:4rem}
-  .seccion.is-pegada.is-corrida{padding-top:0}
-  :is(.renglones,.cuadros,.clientela,.fichas,.cifras,.tarjetas,.socios,.alianzas,.formulario,.glosario){margin-left:-1rem;margin-right:-1rem}
+  .seccion.is-corrida{padding-top:0}
+  :is(.renglones,.clientela,.fichas,.cifras,.tarjetas,.socios,.alianzas,.formulario,.glosario){margin-left:-1rem;margin-right:-1rem}
   .filtro{flex-wrap:nowrap;overflow-x:auto;margin:0 -1rem -3rem}
   .filtro_boton{min-height:3.5rem;padding:0 1rem;font-size:.9375rem}
   .renglon:nth-child(n):not(:has(.renglon_enlace)){grid-template-columns:minmax(0,1fr);padding:1.5rem 1rem}
@@ -1036,11 +1054,10 @@ textarea.campo_control{resize:vertical}
   .renglon_nombre{font-size:1.25rem}
   .renglon_detalle{font-size:1rem}
   .is-frases .renglon_detalle{font-size:1.1875rem}
+  .lista-con-foto{grid-template-columns:minmax(0,1fr);margin:0 -1rem}
+  .lista_foto{height:16rem;min-height:0}
   .is-numerado .renglon:nth-child(n):not(:has(.renglon_enlace)){padding-left:3rem}
   .is-numerado .renglon::before{left:1rem;top:1.75rem;font-size:.8125rem}
-  .cuadros:nth-child(n){grid-template-columns:minmax(0,1fr)}
-  .cuadro{padding:.75rem 1rem}
-  .cuadro + .cuadro{border-left:0;border-top:1px solid var(--linea-2)}
   .clientela{grid-template-columns:repeat(2,minmax(0,1fr))}
   .clientela_item:nth-child(n){height:6.5rem;border-left:0;padding:1rem}
   .clientela_item:nth-child(even){border-left:1px solid var(--linea-2)}
@@ -1055,7 +1072,6 @@ textarea.campo_control{resize:vertical}
   .cifras:nth-child(n){grid-template-columns:minmax(0,1fr)}
   .cifra{padding:1.5rem 1rem;gap:.375rem}
   .cifra + .cifra{border-left:0;border-top:1px solid var(--linea-2)}
-  .siguiente{height:20rem;padding:2rem 2.5rem}
   .tarjeta{border-right:0}
   .tarjeta_textos{padding:1.25rem 1rem 2rem}
   .dupla{grid-template-columns:minmax(0,1fr);min-height:0}
@@ -1087,18 +1103,18 @@ textarea.campo_control{resize:vertical}
 /* va al final para ganarle al color general de los enlaces */
 /* renglones que llevan a otra página: al pasar el mouse el verde entra de izquierda a derecha y al salir se devuelve.
    El texto, a la izquierda, cambia primero; la flecha, cuando el verde la alcanza */
-:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.sector,.cuadro){background-image:linear-gradient(var(--verde),var(--verde));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .5s var(--barrido),color .2s .25s}
+:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.sector){background-image:linear-gradient(var(--verde),var(--verde));background-repeat:no-repeat;background-position:0 0;background-size:0 100%;transition:background-size .5s var(--barrido),color .2s .25s}
 /* todos del mismo alto; solo crecen si en celular el texto ocupa más líneas */
-:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.cuadro){min-height:5rem}
+:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace){min-height:5rem}
 /* la flecha va después de la última letra; al pasar el mouse su caja crece hasta el borde y ella avanza delante del verde */
-:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.cuadro) .flecha{flex:0 0 1rem;transition:flex-grow .5s var(--barrido),color .15s}
-:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.cuadro) .flecha .flecha_icono{left:auto;width:1rem;height:1rem;transform:none;transition:none}
-:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.cuadro) .flecha .flecha_icono:last-child{display:none}
+:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace) .flecha{flex:0 0 1rem;transition:flex-grow .5s var(--barrido),color .15s}
+:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace) .flecha .flecha_icono{left:auto;width:1rem;height:1rem;transform:none;transition:none}
+:is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace) .flecha .flecha_icono:last-child{display:none}
 .renglon_detalle{transition:color .2s .15s}
-.renglon_enlace:focus-visible,.testimonios_todos:focus-visible,.explorar:focus-visible,.aliados_enlace:focus-visible,.sector:focus-visible,.cuadro:focus-visible{background-size:100% 100%;color:var(--noche)}
+.renglon_enlace:focus-visible,.testimonios_todos:focus-visible,.explorar:focus-visible,.aliados_enlace:focus-visible,.sector:focus-visible{background-size:100% 100%;color:var(--noche)}
 @media (hover:hover){
-  :is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.sector,.cuadro):hover{background-size:100% 100%;color:var(--noche);transition-delay:0s,.08s}
-  :is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.cuadro):hover .flecha{flex-grow:1;color:var(--noche);transition-delay:0s,.36s}
+  :is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace,.sector):hover{background-size:100% 100%;color:var(--noche);transition-delay:0s,.08s}
+  :is(.renglon_enlace,.testimonios_todos,.explorar,.aliados_enlace):hover .flecha{flex-grow:1;color:var(--noche);transition-delay:0s,.36s}
   .aliados_enlace:hover .flecha .flecha_icono:first-child{transform:none}
   .renglon_enlace:hover .renglon_detalle{color:var(--noche)}
 }
