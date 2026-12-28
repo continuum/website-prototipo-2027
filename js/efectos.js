@@ -27,9 +27,9 @@
 
   if (quieto) return;
 
-  /* ---------- Medusa del cierre: el video se pide al acercarse, reemplaza a la foto cuando ya se mueve y se pausa fuera de pantalla ---------- */
+  /* ---------- Medusa del cierre y de la historia: el video se pide al acercarse, reemplaza a la foto cuando ya se mueve y se pausa fuera de pantalla ---------- */
   var ahorro = navigator.connection && navigator.connection.saveData;
-  if (!ahorro) $$('.contacto_medusa.is-video').forEach(function (video) {
+  if (!ahorro) $$('video[data-src]').forEach(function (video) {
     new IntersectionObserver(function (e) {
       if (!e[e.length - 1].isIntersecting) { video.pause(); return; }
       if (!video.src) video.src = video.dataset.src;

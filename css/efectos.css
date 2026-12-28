@@ -425,6 +425,9 @@ html.lenis,html.lenis body{height:auto}
 .es-slider .momento_foto{transform:translateX(calc(var(--d,1)*-28%))} /* la foto va un poco más lento que su cuadro */
 .es-listo .momento{transition:transform .9s var(--barrido),visibility .9s} /* es-listo llega al primer uso: al cargar nada se desliza */
 .es-listo .momento_foto{transition:transform .9s var(--barrido)}
+/* el video de la medusa va sobre su foto y aparece cuando ya está corriendo */
+.momento_foto.is-video{opacity:0;transition:opacity 1.2s var(--suave),transform .9s var(--barrido)}
+.momento.es-animado .momento_foto.is-video{opacity:1}
 .es-slider .historia_controles{display:flex}
 .es-slider .historia_indice{display:grid}
 .es-listo .historia_linea{transition:scale .9s var(--barrido)}
