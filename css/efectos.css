@@ -1,0 +1,438 @@
+/* ==========================================================================
+   Continuum · Efectos
+   En Webflow: pegar completo en Page Settings > Custom code (dentro de <style>)
+   o en un Embed. Depende de las clases de continuum.css.
+   ========================================================================== */
+
+/* ---------- Flecha que se releva (al pasar el cursor) ---------- */
+.flecha{position:relative;flex:none;display:block;width:1rem;height:1rem;overflow:hidden}
+.flecha_icono{position:absolute;inset:0;transition:transform .5s var(--barrido)}
+.flecha_icono:last-child{transform:translateX(-110%)}
+@media (hover:hover){
+  :is(.boton,.enlace,.articulo):hover .flecha_icono:first-child{transform:translateX(110%)}
+  :is(.boton,.enlace,.articulo):hover .flecha_icono:last-child{transform:none}
+}
+
+/* ---------- Textos que se rellenan letra por letra con el scroll ---------- */
+.palabra{white-space:nowrap} /* en línea: así el punto final nunca queda solo en otra línea */
+.letra{opacity:.14;transition:opacity .25s linear}
+.hero .letra{opacity:.2}
+.letra.es-encendida,.hero .letra.es-encendida{opacity:1}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Entrada: primero solo la retícula; con el scroll entran menú y texto, y al final el botón ---------- */
+.hero_titulo,.hero_bajada{transition:opacity .7s ease}
+.hero_accion{transition:opacity .6s ease,transform .8s var(--suave)}
+.js .hero:not(.es-iniciado) :is(.hero_titulo,.hero_bajada){opacity:0}
+.js .hero:not(.es-completo) .hero_accion:not(:focus-within){opacity:0;transform:translateY(1rem);pointer-events:none}
+.hero_flecha{transition:opacity .5s ease,visibility .5s}
+.hero_flecha.es-visible{opacity:1;visibility:visible;transition-duration:1s}
+.hero_flecha_icono{animation:baja 1.8s var(--barrido) infinite,verdea 1.8s ease-in-out infinite alternate}
+@keyframes verdea{from{color:#fff}to{color:#00CA54}}
+@keyframes baja{0%{opacity:0;transform:translateY(-1.375rem)}35%,60%{opacity:1}100%{opacity:0;transform:translateY(1.375rem)}}
+/* Menú: el logo y luego las opciones, una tras otra. Con Tab aparece enseguida */
+.js .cabecera:not(.es-logo,:has(:focus-visible)) .nav_marca,
+.js .cabecera:not(.es-opciones,:has(:focus-visible)) :is(.nav_enlace,.nav_acciones){opacity:0;pointer-events:none}
+.js .es-logo .nav_marca{animation:asoma .9s var(--suave) backwards}
+.js .es-opciones :is(.nav_enlace,.nav_acciones){animation:asoma .7s var(--suave) backwards}
+.es-opciones .nav_enlace:nth-child(2){animation-delay:.1s}.es-opciones .nav_enlace:nth-child(3){animation-delay:.2s}.es-opciones .nav_enlace:nth-child(4){animation-delay:.3s}.es-opciones .nav_acciones{animation-delay:.42s}
+@keyframes asoma{from{opacity:0;transform:translateY(-.75rem)}to{opacity:1;transform:none}}
+.js .rieles:not(.es-visible){opacity:0!important}
+.rieles{transition:opacity .6s ease}
+
+/* ---------- Banda: título grande de sección ---------- */
+
+/* ---------- Cabecera ---------- */
+.cabecera{transition:background .35s ease,border-color .35s ease,backdrop-filter .35s}
+.cabecera.es-fija{background:rgba(11,15,28,.92);-webkit-backdrop-filter:blur(1rem) saturate(140%);backdrop-filter:blur(1rem) saturate(140%);border-bottom-color:rgba(150,160,170,.14)}
+.nav_luz{position:absolute;left:0;bottom:0;width:11.25rem;height:1px;margin-left:-5.625rem;background:linear-gradient(90deg,transparent,#00CA54 50%,transparent);box-shadow:0 0 .75rem rgba(0,202,84,.5);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .45s var(--suave)}
+.nav_luz.es-visible{opacity:1}
+.nav_chevron,.movil_chevron{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.movil_chevron{width:1.125rem;height:1.125rem}
+[aria-expanded="true"] > .nav_chevron,[aria-expanded="true"] > .movil_chevron{transform:rotate(180deg)}
+.menu{-webkit-backdrop-filter:blur(1.125rem) saturate(140%);backdrop-filter:blur(1.125rem) saturate(140%);transform:translateY(-.5rem);transition:left .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1),opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1),visibility .22s}
+.menu.es-abierto{transform:none}
+.menu_contenido{animation:menu-entra .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes menu-entra{from{opacity:0;transform:translateY(-.25rem)}to{opacity:1;transform:none}}
+.movil{-webkit-backdrop-filter:blur(1.25rem) saturate(140%);backdrop-filter:blur(1.25rem) saturate(140%);transform:translateY(-.75rem);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.movil.es-abierto{transform:none}
+.movil_acordeon{transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility .32s}
+
+/* ---------- Brillos y manchas ---------- */
+.rieles{opacity:.28}
+.brillo{position:absolute;left:0;top:0;pointer-events:none;border-radius:50%}
+.brillo.is-verde{width:56.25rem;height:56.25rem;margin:-28.125rem 0 0 -28.125rem;background:radial-gradient(closest-side,rgba(0,202,84,.30),transparent);transform:translate(var(--x,20rem),var(--y,18.75rem));transition:transform 1.4s var(--suave)}
+.brillo.is-azul{width:68.75rem;height:68.75rem;margin:-34.375rem 0 0 -34.375rem;background:radial-gradient(closest-side,rgba(28,70,210,.38),transparent);transform:translate(var(--x2,70rem),var(--y2,10rem));transition:transform 2.4s var(--suave)}
+.contacto .brillo{z-index:-1}
+.mancha{position:absolute;z-index:-1;pointer-events:none;animation:deriva 30s ease-in-out infinite alternate}
+.mancha.is-proceso-azul{left:55%;top:-20%;width:45rem;height:45rem;background:radial-gradient(closest-side,rgba(28,70,210,.42),transparent)}
+.mancha.is-proceso-verde{left:-8%;top:40%;width:40rem;height:40rem;background:radial-gradient(closest-side,rgba(0,202,84,.30),transparent);animation-delay:-9s}
+.mancha.is-pie{left:75%;top:40%;width:35rem;height:35rem;background:radial-gradient(closest-side,rgba(28,70,210,.26),transparent);animation-duration:40s}
+@keyframes deriva{0%{transform:none}50%{transform:translate(12%,10%) scale(1.2)}100%{transform:translate(-10%,6%) scale(.9)}}
+.proceso{overflow:clip}
+.proceso_foco{position:absolute;inset:0;z-index:-1;background:radial-gradient(28.75rem circle at var(--x,43.75rem) var(--y,26.25rem),rgba(0,202,84,.12),transparent 70%);pointer-events:none}
+
+/* ---------- Hero: el fondo se atenúa detrás del texto (el dibujo está en js/hero.js) ---------- */
+/* La entrada ya ocurrió: se quita su tramo de scroll (90 de 293) y el tope es el hero armado */
+html{overflow-anchor:none}
+.js.es-armada .hero{height:calc(203vh + var(--clientes)*.914);height:calc(203svh + var(--clientes)*.914)}
+/* Salida del hero: al entrar Clientes se encoge, se desenfoca y se cierra en radial hacia el centro (--sale va de 0 a 1).
+   El velo es una imagen fija que solo se escala: animar la máscara o usar backdrop-filter baja a la mitad la fluidez */
+.hero_fondo,.hero_contenido{will-change:scale,opacity}
+/* mientras se ve el hero, el menú no tapa la luz */
+.js body:has(.hero:not(.es-saliendo)) .cabecera.es-fija{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+.hero_escenario::before{opacity:calc(1 - var(--sale,0)*2);animation:amanece 1.8s ease backwards} /* se apaga antes de que entre Clientes */
+@keyframes amanece{from{opacity:0}}
+.es-saliendo .hero_fondo{scale:calc(1 - var(--sale)*.16);filter:blur(calc(var(--sale)*1rem))}
+.es-saliendo .hero_contenido{scale:calc(1 - var(--sale)*.3);opacity:calc(1 - var(--sale)*var(--sale));filter:blur(calc(var(--sale)*1.1rem))}
+.hero_velo{will-change:scale,opacity;opacity:calc(var(--sale,0)*4);scale:calc(3.6 - var(--sale,0)*2.6);background:radial-gradient(ellipse at 50% 46%,transparent 12%,rgba(11,15,28,.7) 34%,#0B0F1C 52%)}
+.es-fuera .hero_fondo{visibility:hidden}
+.hero_fondo{-webkit-mask-image:radial-gradient(50% 36% at 50% 52%,rgba(0,0,0,.42) 45%,#000 100%);mask-image:radial-gradient(50% 36% at 50% 52%,rgba(0,0,0,.42) 45%,#000 100%)}
+
+/* ---------- Clientes ---------- */
+.metricas_halo{position:absolute;left:0;top:0;width:32.5rem;height:32.5rem;margin:-16.25rem 0 0 -16.25rem;border-radius:50%;background:radial-gradient(closest-side,rgba(0,202,84,.10),rgba(28,70,210,.05) 55%,transparent);transform:translate(var(--x,-25rem),var(--y,5rem));opacity:0;transition:opacity .4s ease;pointer-events:none}
+.metricas:hover .metricas_halo{opacity:1}
+/* La grilla de cifras se arma como la retícula del hero: se trazan las líneas, se enciende cada cuadro y sube su cifra */
+.metricas_barra{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,202,84,.30),rgba(28,70,210,.20));opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .js :is(.metricas,.metricas_celda){border-color:transparent}
+  .metricas::before,.metricas::after,.metricas_celda::before,.metricas_celda::after{content:"";position:absolute;z-index:2;background:var(--linea);transition:scale .9s var(--barrido)}
+  .metricas::before,.metricas::after{left:0;right:0;height:1px;scale:0 1}
+  .metricas::before{top:0;transform-origin:left}
+  .metricas::after{bottom:0;transform-origin:right;transition-delay:.25s}
+  .metricas_celda::before{left:-1px;top:0;bottom:0;width:1px;scale:1 0;transform-origin:top;transition-delay:var(--espera)}
+  .metricas_celda:nth-child(odd)::before{transform-origin:bottom}
+  .metricas_celda:nth-child(2)::before,.metricas_celda::after{display:none}
+  .metricas.es-visible::before,.metricas.es-visible::after,.metricas.es-visible .metricas_celda::before,.metricas.es-visible .metricas_celda::after{scale:1 1}
+  .metricas.es-visible .metricas_barra{animation:enciende 1.5s ease-out calc(var(--espera) + .45s) backwards}
+  .js .metricas:not(.es-visible) .metricas_celda > p{opacity:0}
+  .metricas.es-visible .metricas_celda > p{animation:sube .9s var(--suave) calc(var(--espera) + .7s) backwards}
+  .metricas.es-visible .metricas_celda > .etiqueta{animation-delay:calc(var(--espera) + .85s)}
+}
+@keyframes enciende{0%{opacity:0;clip-path:inset(100% 0 0 0)}35%{opacity:1;clip-path:inset(0)}100%{opacity:0;clip-path:inset(0)}}
+@keyframes sube{from{opacity:0;transform:translateY(2.5rem)}to{opacity:1;transform:none}}
+.metricas_celda:nth-child(2){--espera:.1s}.metricas_celda:nth-child(3){--espera:.25s}.metricas_celda:nth-child(4){--espera:.4s}.metricas_celda:nth-child(5){--espera:.55s}
+.logos{-webkit-mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
+.logos_imagen{filter:brightness(0)}
+.logos_pista{animation:marquesina 280s linear infinite}
+.logos:hover .logos_pista{animation-play-state:paused}
+@keyframes marquesina{to{transform:translateX(-50%)}}
+/* Escena de casos. Las miniaturas y el slider son la misma tira vista de lejos o de cerca:
+   1) Clientes y las miniaturas suben juntos y se fijan (--tope, --base)
+   2) la tira se acerca hasta que el primer caso llena la pantalla
+   3) cada gesto de scroll la corre un caso hacia el lado, siempre calzado, y al terminar la página sigue
+   home.js calcula las medidas y mueve cada caso con transform y clip-path */
+.caso{transition:transform .9s var(--barrido),visibility .9s}
+@media (prefers-reduced-motion:no-preference){
+  .js .clientes_frente{position:sticky;top:var(--tope,0)}
+  .js .clientes_frente::after{content:"";position:absolute;left:0;right:0;top:100%;height:100svh;background:var(--blanco)}
+  .js .clientes.es-cubierta .clientes_frente{visibility:hidden}
+  .js .casos_recorrido{margin-top:calc(var(--base,0px)*-1);height:var(--largo,500svh);pointer-events:none}
+  .js .casos_ancla{top:var(--crece,0)}
+  .js .casos{position:sticky;top:0;background:none}
+  .js .clientes.es-cubierta .casos{background:var(--noche)}
+  .js .caso{visibility:visible;transform-origin:0 0;pointer-events:auto;will-change:transform,clip-path;transition:opacity .7s ease var(--turno,0s),translate .9s var(--suave) var(--turno,0s)}
+  .js .casos:not(.es-asomada) .caso{opacity:0;translate:0 2.5rem}
+  .js .caso_fondo{transform-origin:0 0;will-change:transform}
+  .caso:nth-of-type(2){--turno:.09s}.caso:nth-of-type(3){--turno:.18s}.caso:nth-of-type(4){--turno:.27s}
+  .js .caso_sello{display:block;position:absolute;z-index:2;left:0;top:0;height:1.375rem;width:auto;max-width:7rem;object-fit:contain;object-position:left;transform-origin:0 0;will-change:transform}
+  .js .casos:not(.es-abierta) .caso{cursor:pointer}
+  .js .casos:not(.es-abierta) .caso_foto{transition:filter .4s ease}
+  .js .casos:not(.es-abierta) .caso:hover .caso_foto{filter:brightness(1.2)}
+  /* panel, franja, textos y línea: home.js los abre de a poco mientras el caso crece */
+  .js .casos_linea{transform-origin:left}
+  .js :is(.caso_textos,.caso_metrica,.caso_cita){transform-origin:0 0}
+  .casos_linea::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#00CA54,#1C46D2);transform-origin:left;scale:var(--avance,0) 1}
+  .js .casos:not(.es-llena) .casos_controles{pointer-events:none}
+}
+.caso_panel,.caso_cita{-webkit-backdrop-filter:blur(1rem) saturate(1.2);backdrop-filter:blur(1rem) saturate(1.2)}
+
+/* ---------- Qué hacemos ---------- */
+
+/* La sección se fija a pantalla completa y cada gesto de scroll pasa al servicio siguiente (figuras.js).
+   El alto del recorrido son 7 pasos y una pausa corta al final. En pantallas muy bajas queda como una sección normal */
+@media (prefers-reduced-motion:no-preference) and (min-height:38rem){
+  .js .servicios_recorrido{height:calc(100vh + 7.4*45vh);height:calc(100svh + 7.4*45svh)}
+  .js .servicios{position:sticky;top:0;height:100vh;height:100svh;grid-template-rows:auto auto minmax(0,1fr) auto}
+  .js .servicios_banda{padding-top:6.5rem} /* el menú y un poco de aire */
+  .js .servicios_cabeza{padding-top:clamp(1.25rem,12vh - 3.25rem,3.5rem);padding-bottom:1.5rem}
+  /* las ocho filas se reparten el alto que queda */
+  .js .servicios_lista{display:flex;flex-direction:column}
+  .js .servicio{flex:1 1 auto;align-content:center;padding:.125rem 0}
+  .js .servicio_nombre{font-size:1.375rem}
+  .js .servicio_signo{width:2.25rem;height:2.25rem}
+  .js .servicio_signo svg:first-child{width:1.5rem;height:1.5rem}
+  .js .servicio_signo svg:last-child{width:1.125rem;height:1.125rem}
+  .js .servicio_detalle{padding-top:0;font-size:1.0625rem}
+  .js .is-industrias .sector:nth-of-type(n){min-height:clamp(3.25rem,10vh - .75rem,5.5rem)}
+}
+@media (prefers-reduced-motion:no-preference) and (min-height:38rem) and (max-height:54rem){
+  .js .servicios_banda{padding-top:5.75rem}
+  .js .servicios_cabeza{padding-bottom:1rem}
+  .js .is-servicios .titulo{font-size:1.625rem}
+  .js .is-servicios .titulo_bajada{margin-top:0;font-size:1.1875rem}
+  .js .servicio_nombre{font-size:1.25rem}
+  .js .servicio_signo{width:1.75rem;height:1.75rem}
+  .js .servicio_signo svg:first-child{width:1.375rem;height:1.375rem}
+  .js .servicio_signo svg:last-child{width:1rem;height:1rem}
+  .js .servicio_detalle{padding-top:0;font-size:1rem}
+}
+@media (prefers-reduced-motion:no-preference) and (min-height:38rem) and (max-width:760px){
+  .js .servicios{display:flex;flex-direction:column}
+  .js .servicios_banda{padding-top:5.75rem}
+  .js .servicios_cabeza{padding:1.5rem 1rem 1.125rem}
+  .js .is-servicios .titulo{font-size:1.375rem}
+  .js .is-servicios .titulo_bajada{margin-top:.125rem;font-size:.9375rem}
+  .js .servicios_escena{position:relative;top:auto;flex:1 1 0;height:auto;min-height:0}
+  .js .servicios_lista{flex:none}
+  .js .servicio{column-gap:.5rem;padding:.125rem 0}
+  .js .servicio_nombre{font-size:1rem}
+  .js .servicio_signo{width:1.75rem;height:1.75rem}
+  .js .servicio_signo svg:first-child{width:1.375rem;height:1.375rem}
+  .js .servicio_signo svg:last-child{width:1rem;height:1rem}
+  .js .servicio_detalle{padding:0 0 .375rem;font-size:.9375rem}
+  .js .is-industrias .sector:nth-of-type(n){min-height:3rem}
+}
+/* celulares bajos: menos texto, para que la figura respire */
+@media (prefers-reduced-motion:no-preference) and (min-height:38rem) and (max-width:760px) and (max-height:47rem){
+  .js .servicios_cabeza{padding:1rem 1rem .75rem}
+  .js .is-servicios .titulo{font-size:.9375rem}
+  .js .is-servicios .titulo_bajada{display:none}
+  .js .servicio_signo{width:1.625rem;height:1.625rem}
+  .js .is-industrias .sector:nth-of-type(n){min-height:2.75rem}
+}
+
+/* tablet: nombres más chicos e industrias en dos filas */
+@media (prefers-reduced-motion:no-preference) and (min-height:38rem) and (min-width:761px) and (max-width:1100px){
+  .js .servicio_nombre{font-size:1.25rem}
+  .js .is-industrias .sector:nth-of-type(n){min-height:clamp(2.75rem,6vh,4.25rem)}
+}
+/* En pantallas altas sobra espacio: más aire alrededor de la frase */
+@media (prefers-reduced-motion:no-preference) and (min-height:62rem) and (min-width:761px){
+  .js .servicios_banda{padding-top:7.5rem}
+  .js .servicios_cabeza{padding-top:clamp(3.5rem,22vh - 11rem,7rem);padding-bottom:clamp(1.75rem,10vh - 4.5rem,3.5rem)}
+}
+@media (prefers-reduced-motion:no-preference) and (min-height:62rem) and (min-width:1101px){
+  .js .is-industrias .sector:nth-of-type(n){min-height:6rem}
+}
+/* Entrada: la línea horizontal cruza la página, desde ella baja la central, la lista entra de a uno,
+   los cubos salen del piso (figuras.js) y al final aparecen las industrias */
+@media (prefers-reduced-motion:no-preference){
+  .servicios_cabeza::after{transform-origin:left;transition:transform .9s var(--barrido)}
+  .servicios_lista::before{transform-origin:top;transition:transform .7s var(--barrido) .6s}
+  .js .servicios:not(.es-visible) .servicios_cabeza::after{transform:scaleX(0)}
+  .js .servicios:not(.es-visible) .servicios_lista::before{transform:scaleY(0)}
+  .js .servicios:not(.es-visible) :is(.servicio,.is-industrias){opacity:0}
+  .servicios.es-visible .servicio{animation:asienta .6s var(--suave) calc(.7s + var(--turno,0s)) backwards}
+  .servicios.es-visible .is-industrias{animation:aparece .7s ease 1.3s backwards}
+  .servicio:nth-child(2){--turno:.06s}.servicio:nth-child(3){--turno:.12s}.servicio:nth-child(4){--turno:.18s}.servicio:nth-child(5){--turno:.24s}.servicio:nth-child(6){--turno:.30s}.servicio:nth-child(7){--turno:.36s}.servicio:nth-child(8){--turno:.42s}
+}
+@keyframes aparece{from{opacity:0}}
+@keyframes asienta{from{opacity:0;transform:translateY(1rem)}to{opacity:1;transform:none}}
+@keyframes brota{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+
+/* ---------- Cómo trabajamos ---------- */
+/* es-escena la pone proceso.js: la sección se fija a pantalla completa con el tablero de cubos al fondo */
+.proceso.es-escena{padding-bottom:0}
+.es-escena .proceso_escena{position:sticky;top:0;height:100vh;height:100svh;isolation:isolate;margin:0 -1.5rem;padding:7.75rem 1.5rem 2rem;touch-action:pan-y} /* el pellizco acerca el tablero, no la página */
+.es-escena .proceso_recorrido{height:calc(8.75*45vh)}
+.es-escena .proceso_fondo{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.es-escena .contenedor.proceso_fijo{height:100%;justify-content:space-between;pointer-events:none}
+.es-escena .encabezado{max-width:36rem;transition:opacity .35s ease}
+.proceso_escena.es-apuntada{cursor:pointer} /* el mouse está sobre un cubo que lleva a otra etapa */
+.es-cerca .encabezado{opacity:.12} /* mientras el visitante acerca el tablero */
+.es-frente .encabezado{opacity:0} /* vista final: el tablero ocupa el centro */
+.es-escena .etapas{width:23rem;max-width:100%;align-self:flex-end} /* abajo a la derecha */
+.es-escena .etapas_fila{display:grid;grid-template-columns:1fr;gap:0;align-items:end}
+.es-escena .etapa{grid-area:1/1;gap:1rem}
+.es-escena .etapa_icono{display:none}
+.es-escena .etapa_nombre{font-size:3rem;line-height:1.05;letter-spacing:-.035em}
+/* el número cuelga a la izquierda, fuera de la columna: nombre y texto siguen alineados entre sí */
+.es-escena .etapa_nombre::before{width:3rem;margin:0 0 0 -3rem;font-size:1.25rem}
+.es-escena .etapa_detalle{font-size:1.125rem;line-height:1.5}
+/* el texto de la etapa entra de golpe y se va con un fade */
+.es-escena .etapa > *{opacity:0;transition:opacity .35s ease}
+.es-escena .etapa.es-activa > *{opacity:1;transition:none}
+.es-escena .proceso_pasos{display:flex;margin-top:1.75rem}
+.proceso_paso{position:relative}
+.proceso_paso::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:2px;background:linear-gradient(90deg,#00CA54,#1C9C8A);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--barrido),opacity .4s ease,filter .4s ease}
+.proceso_paso:nth-child(n+5)::after{background:linear-gradient(90deg,#1C9C8A,#3A68FF)}
+.proceso_paso.es-vista::after{transform:none}
+.proceso_paso.es-tenue::after{opacity:.45;filter:grayscale(1)}
+@media (max-width:1100px){
+  .es-escena .etapa_nombre{font-size:2.5rem}
+}
+@media (max-width:760px){
+  .es-escena .proceso_escena{padding:6rem 1.5rem 1rem}
+  .es-escena .etapa_nombre{font-size:1.875rem}
+  .es-escena .etapa_nombre::before{width:2.125rem;margin-left:-2.125rem;font-size:.75rem} /* en el margen, por fuera de la línea vertical */
+  .es-escena .etapa{gap:.625rem}
+  .es-escena .etapa_detalle{font-size:1rem}
+  .es-escena .proceso_pasos{margin-top:.75rem}
+}
+@media (max-height:680px){
+  .es-escena .proceso_escena{padding-top:6rem;padding-bottom:1rem}
+  .es-escena .etapa_nombre{font-size:2rem}
+}
+
+/* ---------- Partners: anillo de placas en 3D (lo gira partners.js) ---------- */
+.anillo{perspective:calc(var(--p)*7)}
+.anillo_escena{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-17deg)}
+/* el piso: la retícula de la página, acostada bajo el anillo */
+.anillo_piso{position:absolute;left:calc(var(--p)*-3.5);top:calc(var(--p)*-3.5);width:calc(var(--p)*7);height:calc(var(--p)*7);background:linear-gradient(var(--linea-3) 1px,transparent 1px) 0 0/calc(var(--p)*.5) calc(var(--p)*.5),linear-gradient(90deg,var(--linea-3) 1px,transparent 1px) 0 0/calc(var(--p)*.5) calc(var(--p)*.5);transform:translateY(calc(var(--p)*.62)) rotateX(90deg);-webkit-mask-image:radial-gradient(closest-side,#000 25%,transparent);mask-image:radial-gradient(closest-side,#000 25%,transparent)}
+.anillo_rueda{position:absolute;transform-style:preserve-3d}
+.placa{--g:calc(var(--p)*.12);position:absolute;left:calc(var(--p)*-.5);top:calc(var(--p)*-.5);transform-style:preserve-3d}
+.js .anillo_rueda:not(.es-lista){opacity:0}
+.placa_cara,.placa_canto{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.placa_cara{inset:0;display:flex;align-items:center;justify-content:center;background:var(--cara);box-shadow:inset 0 0 0 1px rgba(16,24,62,.12)}
+.placa_cara:nth-child(1){transform:translateZ(calc(var(--g)*.5))}
+.placa_cara:nth-child(2){transform:rotateY(180deg) translateZ(calc(var(--g)*.5))}
+/* la luz: partners.js oscurece cada cara según hacia dónde mira */
+.placa_cara::after{content:"";position:absolute;inset:0;background:#10183E;opacity:var(--sombra,0)}
+.placa_canto{background:var(--canto)}
+.placa_canto.is-lado{left:calc(50% - var(--g)*.5);top:0;width:var(--g);height:100%}
+.placa_canto.is-fuera{transform:rotateY(90deg) translateZ(calc(var(--p)*.5))}
+.placa_canto.is-dentro{transform:rotateY(-90deg) translateZ(calc(var(--p)*.5))}
+.placa_canto.is-techo{left:0;top:calc(50% - var(--g)*.5);width:100%;height:var(--g);background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),var(--canto);transform:rotateX(90deg) translateZ(calc(var(--p)*.5))}
+/* logos en un color sobre las placas de marca */
+:is(.is-pendo,.is-advapay,.is-aws) .placa_logo{filter:brightness(0) invert(1)}
+.is-tyk .placa_logo{filter:brightness(0)}
+
+/* ---------- Conocimiento: la foto, teñida con el color de la caja, se asoma por los cuadros de la retícula ---------- */
+/* --c es el lado de un cuadro. En la grande la foto va abajo; en las otras dos, a la derecha. El texto queda sobre color limpio */
+.articulo_fondo{container-type:size}
+.articulo_foto{--c:calc(100cqw/6);position:absolute;left:calc(var(--c)*3);top:0;width:calc(var(--c)*3);mix-blend-mode:luminosity;opacity:.7;transition:scale .9s var(--suave)}
+.is-estudio .articulo_foto{filter:brightness(1.7) contrast(1.05)}
+.is-blog .articulo_foto{--c:calc(100cqw/8);left:0;top:calc(var(--c)*3);width:100%;height:calc(100% - var(--c)*3);object-position:50% 38%;mix-blend-mode:multiply;opacity:1;filter:grayscale(1) contrast(1.05) brightness(1.5)}
+.articulo_fondo::before,.articulo_fondo::after{--c:calc(100cqw/6);content:"";position:absolute;inset:0;z-index:1}
+.is-blog .articulo_fondo::before,.is-blog .articulo_fondo::after{--c:calc(100cqw/8)}
+/* cuadros del color de la caja, que escalonan el borde de la foto */
+.articulo_fondo::before{--t:linear-gradient(var(--tono),var(--tono));background:
+  var(--t) calc(var(--c)*3) 0/var(--c) calc(var(--c)*2) no-repeat,
+  var(--t) calc(var(--c)*4) 0/var(--c) var(--c) no-repeat,
+  var(--t) calc(var(--c)*5) calc(var(--c)*2)/var(--c) var(--c) no-repeat}
+.is-blog .articulo_fondo::before{background:
+  var(--t) 0 calc(var(--c)*3)/calc(var(--c)*2) var(--c) no-repeat,
+  var(--t) calc(var(--c)*3) calc(var(--c)*3)/var(--c) var(--c) no-repeat,
+  var(--t) calc(var(--c)*6) calc(var(--c)*3)/calc(var(--c)*2) var(--c) no-repeat,
+  var(--t) calc(var(--c)*7) calc(var(--c)*4)/var(--c) var(--c) no-repeat,
+  var(--t) 0 calc(var(--c)*5)/var(--c) var(--c) no-repeat}
+/* las líneas */
+.articulo_fondo::after{--v:rgba(255,255,255,.12);background:linear-gradient(var(--v) 1px,transparent 1px) 0 -1px/var(--c) var(--c),linear-gradient(90deg,var(--v) 1px,transparent 1px) -1px 0/var(--c) var(--c)}
+.is-blog .articulo_fondo::after{--v:rgba(11,15,28,.14)}
+.articulo.is-blog{--tono:var(--verde)}.articulo.is-estudio{--tono:var(--tinta)}.articulo.is-programa{--tono:var(--azul)}
+@media (hover:hover){.articulo:hover .articulo_foto{scale:1.05}}
+/* tablet y celular: en las tres la foto va abajo, desde la cuarta fila */
+@media (max-width:1240px){
+  .articulo .articulo_foto,.articulo .articulo_fondo::before,.articulo .articulo_fondo::after{--c:calc(100cqw/6)}
+  .articulo .articulo_foto{left:0;top:calc(var(--c)*3);width:100%;height:calc(100% - var(--c)*3);object-position:50% 40%}
+  .articulo .articulo_fondo::before{background:
+    var(--t) 0 calc(var(--c)*3)/calc(var(--c)*3) var(--c) no-repeat,
+    var(--t) calc(var(--c)*5) calc(var(--c)*3)/var(--c) var(--c) no-repeat,
+    var(--t) 0 calc(var(--c)*4)/var(--c) var(--c) no-repeat}
+}
+
+/* ---------- Contacto ---------- */
+.contacto_medusa{-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 18%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0%,#000 40%),linear-gradient(to bottom,transparent 0%,#000 18%,#000 78%,transparent 100%);mask-composite:intersect;transform-origin:70% 35%;animation:nada 10s cubic-bezier(.45,0,.35,1) infinite,vaiven 21s ease-in-out infinite alternate}
+/* el video va sobre la foto y aparece cuando ya está corriendo */
+.contacto_medusa.is-video{visibility:hidden;opacity:0;animation:none;transition:opacity 1.2s var(--suave)}
+.contacto.es-animado .contacto_medusa.is-video{visibility:visible;opacity:1}
+.contacto.es-animado img.contacto_medusa{opacity:0;visibility:hidden;transition:opacity 1.2s var(--suave),visibility 0s 1.2s}
+@media (max-width:760px){.contacto.es-animado .contacto_medusa.is-video{opacity:.5}}
+@keyframes nada{0%,100%{translate:0 0;scale:1.03 1.03}30%{translate:0 -.875rem;scale:1.042 1.02}60%{translate:0 -1.25rem;scale:1.028 1.04}}
+@keyframes vaiven{from{rotate:-.6deg}to{rotate:.6deg}}
+
+/* ---------- Bloques que aparecen con el scroll ---------- */
+.js [data-aparecer]{opacity:0;transform:translateY(2.5rem);transition:opacity .9s var(--suave),transform .9s var(--suave)}
+.js [data-aparecer].es-visible{opacity:1;transform:none}
+
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  /* grilla de 2 x 2: el cuarto cuadro no lleva línea a la izquierda y la segunda fila lleva una arriba */
+  .metricas_celda:nth-child(4)::before{display:none}
+  .metricas_celda:nth-child(n+4)::after{display:block;left:0;right:0;top:-1px;height:1px;scale:0 1;transform-origin:left;transition-delay:.35s}
+}
+
+/* ---------- Páginas de servicio ---------- */
+.js .portada_titulo{animation:sube .9s var(--suave) .15s backwards}
+/* frentes: es-auto la pone servicio.js. El activo se abre y los demás quedan en gris; la línea verde marca cuánto falta */
+.es-auto .muestra_item{transition:flex-grow .7s var(--barrido),background .4s}
+.es-auto .muestra_item.es-activo{flex-grow:2.6;background:var(--blanco)}
+.es-auto .muestra_nombre,.es-auto .muestra_boton::before{transition:color .4s}
+.es-auto .muestra_item:not(.es-activo) .muestra_nombre{color:var(--gris-500)}
+.es-auto .muestra_item:not(.es-activo) .muestra_boton::before{color:var(--gris-500)}
+.es-auto .muestra_detalle{opacity:0;transition:opacity .2s}
+.es-auto .es-activo .muestra_detalle{opacity:1;transition:opacity .45s .25s}
+.es-auto .muestra_avance{display:block;position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--verde);transform:scaleX(var(--avance,0));transform-origin:left}
+.es-auto .muestra_item:not(.es-activo) .muestra_avance{opacity:0}
+.testimonio_logo{filter:brightness(0) invert(1)} /* el logo de color, en blanco */
+.testimonio_foto{transition:scale 1.2s var(--suave)}
+@media (hover:hover){.testimonio:hover .testimonio_foto{scale:1.04}}
+.portada_marco.es-cuadros .portada_foto{opacity:0} /* las dibuja el lienzo, por cuadros */
+/* pilas: llegan en columna, con los cuatro cuadros iguales, y pasan a una forma al azar; el mouse las reordena (servicio.js). translate mueve de lado y transform, de arriba a abajo. En is-ritmo el color pasa de un cuadro a otro, como las semanas */
+.pila_cuadro{transition:translate .42s var(--suave) var(--espera-x,0s),transform .42s var(--suave) var(--espera-y,0s),background-color .6s ease,border-color .6s ease}
+.es-por-armar .pila .pila_cuadro:nth-child(n){transform:none;border:1px solid var(--niebla);background:var(--gris-300)}
+@media (prefers-reduced-motion:no-preference){
+  .es-armada .is-ritmo .pila_cuadro:nth-child(n){background:var(--gris-300);animation:semana 6s infinite}
+  .es-armada .is-ritmo .pila_cuadro:nth-child(2){animation-delay:1.5s}
+  .es-armada .is-ritmo .pila_cuadro:nth-child(3){animation-delay:3s}
+  .es-armada .is-ritmo .pila_cuadro:nth-child(4){animation-delay:4.5s}
+}
+@keyframes semana{0%,21%{background:var(--verde)}27%,94%{background:var(--gris-300)}100%{background:var(--verde)}}
+/* metodología: más baja que la de la Home y sin fijarse; las etapas avanzan solas (servicio.js) */
+.is-ruta.es-escena .proceso_escena{position:relative;height:clamp(38rem,78vh,44rem);padding:4rem 1.5rem 2rem}
+.is-ruta.es-escena .etapas{pointer-events:auto}
+@media (max-width:760px){.is-ruta.es-escena .proceso_escena{height:40rem;padding:3rem 1.5rem 1rem}}
+@media (min-width:761px){
+  .is-ruta.es-escena .encabezado{max-width:none}
+  .is-ruta .titulo{font-size:min(2.2rem,3.5vw);white-space:nowrap} /* título y bajada, una línea cada uno */
+  .is-ruta .titulo_bajada{font-size:min(1.75rem,2.9vw)}
+  .is-ruta.es-escena .etapa_nombre{font-size:2.625rem}
+}
+@media (min-width:761px) and (max-width:1300px){
+  .is-ruta.es-escena .etapas{width:20rem}
+  .is-ruta.es-escena .etapa_nombre{font-size:2.25rem}
+}
+/* retratos: dos cuadros de color que se mueven por el borde al pasar el mouse (los pone servicio.js) */
+.persona_iniciales{z-index:2}
+.persona_cuadro{position:absolute;left:0;top:0;width:calc(100%/6);height:calc(100%/6);transform:translate(calc(var(--col)*100%),calc(var(--fila)*100%));transition:transform .42s var(--barrido)}
+.persona_foto{transition:scale .9s var(--suave)}
+@media (hover:hover){
+  .persona:hover .persona_foto{scale:1.05}
+}
+
+/* ---------- Lenis (scroll suave) ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- Quien pide menos movimiento ve la página quieta y completa ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .hero{height:auto}
+  .js .hero_escenario{position:relative}
+  .js .clientes{margin-top:0}
+  .js .hero :is(.hero_titulo,.hero_bajada,.hero_accion),.js .hero .hero_accion:not(:focus-within),.js .cabecera .cabecera_interior :is(.nav_marca,.nav_enlace,.nav_acciones){opacity:1!important;transform:none!important;pointer-events:auto!important}
+  .js .rieles:not(.es-visible){opacity:.28!important}
+  .js [data-aparecer]{opacity:1;transform:none}
+  .letra{opacity:1}
+}
+
+/* ---------- Sobre Continuum: la historia pasa de lado, como los Casos de la Home (es-slider lo pone sobre.js) ---------- */
+.es-slider .momentos{display:block;position:relative;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.es-slider .momento{position:absolute;inset:0;transform:translateX(calc(var(--d,1)*100%));visibility:hidden}
+.es-slider .momento.es-activo{visibility:visible}
+.es-slider .momento_foto{transform:translateX(calc(var(--d,1)*-28%))} /* la foto va un poco más lento que su cuadro */
+.es-listo .momento{transition:transform .9s var(--barrido),visibility .9s} /* es-listo llega al primer uso: al cargar nada se desliza */
+.es-listo .momento_foto{transition:transform .9s var(--barrido)}
+.es-slider .historia_controles{display:flex}
+.es-slider .historia_indice{display:grid}
+.es-listo .historia_linea{transition:scale .9s var(--barrido)}
+.historia_controles .casos_boton{transition:opacity .3s}
+
+/* La cinta de fotos de Cultura avanza sin fin y se detiene con el mouse encima */
+@media (prefers-reduced-motion:no-preference){
+  .cinta{overflow:hidden}
+  .cinta_pista{animation:marquesina 140s linear infinite}
+  .cinta:hover .cinta_pista{animation-play-state:paused}
+}
+@media (prefers-reduced-motion:reduce){.cinta_grupo[aria-hidden]{display:none}}
