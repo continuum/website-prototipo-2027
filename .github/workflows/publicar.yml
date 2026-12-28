@@ -1,0 +1,69 @@
+# Publica el prototipo en Cloudflare Pages con cada push a main.
+# Necesita el secreto CLOUDFLARE_API_TOKEN en el repositorio (permiso: Cloudflare Pages, Edit).
+name: Publicar en Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una publicación a la vez, en orden: no se corta la que está en curso
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+env:
+  PROYECTO: continuum-prototipo-2027
+  WRANGLER: '4.168.0'
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Solo va el sitio: ni el README ni la configuración del repositorio
+      - name: Preparar los archivos
+        run: |
+          test -s functions/_middleware.js || { echo "::error::Falta functions/_middleware.js: el sitio quedaría sin clave."; exit 1; }
+          mkdir sitio
+          cp ./*.html sitio/
+          cp -R css js assets sitio/
+          echo "$(find sitio -type f | wc -l) archivos"
+
+      - name: Subir a Cloudflare
+        id: subir
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 86deca530b4d59c3d2af36aec9033947
+        run: |
+          set -o pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN en el repositorio."; exit 1; }
+          npx --yes "wrangler@$WRANGLER" pages deploy sitio --project-name "$PROYECTO" --branch main --commit-hash "$GITHUB_SHA" | tee salida.txt
+          url=$(grep -oE 'https://[0-9a-f]{8}\.[a-z0-9.-]+\.pages\.dev' salida.txt | tail -1)
+          test -n "$url" || { echo "::error::No se encontró la dirección de la publicación."; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      # Una publicación recién creada tarda en responder: se insiste hasta que pida la clave
+      - name: Comprobar que pide la clave
+        env:
+          URL: ${{ steps.subir.outputs.url }}
+        run: |
+          for ruta in / /casos /css/continuum.css; do
+            for intento in $(seq 1 30); do
+              codigo=$(curl -s -m 10 -o /dev/null -w '%{http_code}' "$URL$ruta" || true)
+              case "$codigo" in 401|200) break ;; esac
+              sleep 5
+            done
+            echo "$ruta $codigo"
+            test "$codigo" = 401 || { echo "::error::$ruta respondió $codigo en vez de pedir la clave (401)."; exit 1; }
+          done
+          echo "Publicado en https://$PROYECTO.pages.dev" >> "$GITHUB_STEP_SUMMARY"

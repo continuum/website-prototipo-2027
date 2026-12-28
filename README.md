@@ -14,6 +14,16 @@ python3 -m http.server 4321
 
 Luego abre <http://localhost:4321>. Hace falta conexión a internet para cargar las tipografías y el scroll suave.
 
+## Publicación
+
+El prototipo está en <https://continuum-prototipo-2027.pages.dev>, protegido con usuario (`continuum`) y clave. Pídele la clave a quien administra el proyecto; no la guardes en el repositorio.
+
+Cada push a `main` publica el sitio en Cloudflare Pages, con el flujo [`publicar.yml`](.github/workflows/publicar.yml). El avance se ve en la pestaña **Actions**. Ahí también se puede publicar a mano, con **Run workflow**.
+
+- **Token:** el flujo usa el secreto `CLOUDFLARE_API_TOKEN` del repositorio, con permiso *Cloudflare Pages: Edit*.
+- **Clave de acceso:** es el secreto `CLAVE` del proyecto en Cloudflare. Si la cambias, publica otra vez para que empiece a valer. Las publicaciones anteriores conservan la clave antigua en su propia dirección: bórralas en Cloudflare.
+- **Bloqueo:** está en `functions/_middleware.js`. Sin ese archivo el flujo se detiene, para no dejar el sitio abierto.
+
 ## Páginas
 
 Son 44, todas en la raíz del proyecto.
@@ -37,6 +47,8 @@ css/
   continuum.css   Estilos base, que se pueden rehacer con clases en Webflow
   efectos.css     Máscaras, animaciones y 3D, que van como código propio
 js/               Comportamiento (ver la tabla)
+functions/        Clave de acceso del prototipo en Cloudflare
+.github/          Publicación automática
 assets/           Imágenes, logos y video, en carpetas por tema
 ```
 
