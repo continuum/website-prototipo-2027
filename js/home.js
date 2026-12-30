@@ -157,10 +157,10 @@
         asoma: parte de la pantalla que la zona aún puede ocupar cuando ya se da por pasada (0 si no se indica),
         primero() salta al primer paso sin recorrido. porPasos mantiene o.vuelta: true mientras se debe mostrar el primer paso,
         nombre: con qué nombre se recuerda, altura(d): posición de la página para el paso d.
-     El recorrido es solo para la primera visita. Una vez visto completo, se recuerda en el navegador (localStorage): desde ahí un gesto
-     hacia abajo sale directo a la sección siguiente y uno hacia arriba vuelve al primer paso. Mientras sale, o.queda es el paso
-     que se sigue mostrando (-1 si no aplica). Para verlo de nuevo, abrir la página con ?recorrido=1 */
-  var LLAVE = 'continuum-recorridos', vistos = {}, SALIDA = .9; /* segundos que tarda en salir */
+     El recorrido paso a paso es solo para la primera bajada. Una vez visto completo, se recuerda en el navegador (localStorage) y desde
+     ahí manda el imán (más abajo), que va de sección en sección. Mientras se sale de una zona, o.queda es el paso que se sigue
+     mostrando (-1 si no aplica). Para verlo de nuevo, abrir la página con ?recorrido=1 */
+  var LLAVE = 'continuum-recorridos', vistos = {};
   try {
     if (/[?&]recorrido=1/.test(location.search)) localStorage.removeItem(LLAVE);
     vistos = JSON.parse(localStorage.getItem(LLAVE)) || {};
@@ -172,32 +172,24 @@
     try { localStorage.setItem(LLAVE, JSON.stringify(vistos)); } catch (e) { /* sin permiso para guardar: vale solo para esta carga */ }
   }
   window.Continuum.visto = visto;
-  var zonas = [], resto = { t: -1e4 }; /* la inercia del gesto con que se salió de una zona: la siguiente no la toma como un gesto nuevo */
+  var zonas = [], hastaViaje = 0; /* hastaViaje: hasta cuándo el imán está moviendo la página */
+  function viajando() { return performance.now() < hastaViaje; }
+  var resto = { t: -1e4 }; /* la inercia del gesto con que se salió de una zona: la siguiente no la toma como un gesto nuevo */
   function porPasos(o) {
-    var salida = 0; /* hasta cuándo está saliendo */
-    o.queda = -1; zonas.push(o.zona);
+    o.queda = -1; o.tope = o.ultimo + o.cola; o.regresar = regresar; zonas.push(o);
     var rueda = { t: -1e4, paso: -1e4, delta: 0, firme: 0, suelto: true };
     var antes = o.lugar(), quietud = 0, dedo = null, tocando = false, empuje = 0, puerta = -1;
     var dentro = function (d) { return d > -o.margen && d < o.ultimo + o.margen; };
-    var tope = o.ultimo + o.cola, INERCIA = 2500; /* ms que puede durar el envión de la rueda o del dedo */
+    var tope = o.tope, INERCIA = 2500; /* ms que puede durar el envión de la rueda o del dedo */
     function mirarVuelta(d) {
       if (d < 0) o.vuelta = false;
       else if (d > tope && o.zona.getBoundingClientRect().bottom <= innerHeight * (o.asoma || 0)) o.vuelta = true;
       if (d < 0 || o.vuelta) o.queda = -1;
     }
     function avanzar(sentido) {
-      if (visto(o.nombre)) return sentido > 0 ? salir() : o.ir(0);
       var i = o.destino() + sentido;
       if (i >= o.ultimo) recordar(o.nombre);
       o.ir(i);
-    }
-    /* La zona está fija en pantalla: se salta al final de su tramo sin que se note y desde ahí la página baja a la sección siguiente */
-    function salir() {
-      var sigue = o.zona.closest('section').nextElementSibling, otra = sigue.nextElementSibling;
-      if (otra && zonas.some(function (z) { return otra.contains(z); })) sigue = otra; /* entre dos zonas se salta el título suelto y se llega con la segunda ya fija */
-      o.queda = o.destino(); o.vuelta = false; puerta = -1; salida = performance.now() + SALIDA * 1000;
-      window.Continuum.saltar(o.altura(tope)); antes = tope;
-      window.Continuum.ir(sigue.getBoundingClientRect().top + scrollY + 2, SALIDA);
     }
     function regresar() {
       /* la inercia del gesto no sigue de largo, pero uno nuevo sirve casi de inmediato */
@@ -209,7 +201,6 @@
     addEventListener('wheel', function (e) {
       if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       var ahora = performance.now(), fuerza = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), sentido = e.deltaY > 0 ? 1 : -1;
-      if (ahora < salida) { resto = { t: ahora, sentido: sentido, delta: fuerza }; e.preventDefault(); e.stopImmediatePropagation(); return; }
       if (resto.t > rueda.t) { rueda.t = resto.t; rueda.sentido = resto.sentido; rueda.delta = resto.delta; rueda.suelto = false; rueda.firme = 0; }
       /* gesto nuevo: hubo una pausa, cambió de sentido, o la rueda sigue girando con la misma fuerza (la inercia, en cambio, decae) */
       if (ahora - rueda.t > 150 || sentido !== rueda.sentido) { rueda.suelto = true; rueda.firme = 0; }
@@ -232,7 +223,6 @@
       if (!sentido) return;
       var ahora = performance.now();
       empuje = ahora + 700;
-      if (ahora < salida) return e.preventDefault();
       if (!dentro(o.lugar())) return;
       if (ahora - rueda.paso <= o.respiro) return e.preventDefault();
       if (!puede(sentido)) return; /* extremo: sigue el scroll normal */
@@ -245,13 +235,14 @@
     addEventListener('scroll', function () {
       var d = o.lugar(), ahora = performance.now(), entra = entrando(d);
       mirarVuelta(d);
+      if (viajando()) { antes = d; puerta = -1; clearTimeout(quietud); return; }
       if (o.vuelta && d <= tope) {
         antes = d; clearTimeout(quietud);
         /* también cuando se llega con la inercia de un gesto anterior; con la barra de scroll o un enlace, al quedar quieto */
         if (!tocando && empuje && ahora < empuje + INERCIA) regresar(); else quietud = setTimeout(acomodar, 200);
         return;
       }
-      if (entra >= 0 && ahora > salida && !o.ocupado()) {
+      if (entra >= 0 && !o.ocupado()) {
         if (tocando) puerta = entra; /* con el dedo puesto no se puede frenar: se acomoda al soltarlo */
         else if (ahora < empuje) { rueda.paso = ahora; rueda.suelto = false; o.ir(entra); }
       }
@@ -262,6 +253,7 @@
     }, { passive: true });
     function acomodar() {
       clearTimeout(quietud);
+      if (viajando()) return;
       if (!tocando && o.vuelta && o.lugar() >= 0 && o.lugar() <= tope) return regresar();
       if (tocando || o.ocupado()) { quietud = setTimeout(acomodar, 200); return; }
       var d = o.lugar(), a = puerta >= 0 ? puerta : Math.round(d);
@@ -287,6 +279,7 @@
     ['touchend', 'touchcancel'].forEach(function (t) {
       addEventListener(t, function (e) {
         tocando = e.touches.length > 0; dedo = null; empuje = performance.now() + 1500;
+        if (viajando()) return;
         var d = o.lugar(), entra = entrando(d); /* por si el aviso de scroll aún no llega */
         if (entra >= 0 && !o.ocupado()) { puerta = entra; antes = d; }
         if ((puerta >= 0 || (o.vuelta && d <= tope)) && !tocando) { clearTimeout(quietud); quietud = setTimeout(acomodar, 30); } /* después de que Lenis procese el mismo toque */
@@ -296,6 +289,178 @@
   window.Continuum.porPasos = porPasos;
 
   if (!$('.casos')) return; /* lo que sigue es solo de la Home */
+
+  /* ---------- Imán: después de la primera bajada, la página va de sección en sección ----------
+     Cada sección tiene una parada en su comienzo. Hacia arriba, un gesto vuelve siempre al comienzo de la sección o, si ya está ahí,
+     al de la anterior. Hacia abajo, la primera vez se pasa por todas las animaciones; en las secciones ya vistas, un gesto lleva a la
+     siguiente. Dentro de una sección más alta que la pantalla el scroll es libre, y al salirse de ella el imán la acomoda.
+     Va antes que las zonas porPasos: lo que no le toca, sigue hacia ellas o al scroll normal. */
+  var iman = (function () {
+    if (quieto) return null;
+    var SUBE = [.75, 1.05], BAJA = [.85, 1.25]; /* segundos por tramo: el más corto y el más largo */
+    var REBOTE = .7;                            /* cuánto se pasa el resorte al subir (0 = nada) */
+    var RESPIRO = 650, HOLGURA = 6;             /* ms mínimos entre gestos seguidos; tolerancia en px */
+    var resorte = function (t) { var u = t - 1; return 1 + (REBOTE + 1) * u * u * u + REBOTE * u * u; };
+    var parejo = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; };
+    var hero = $('.hero'), frente = $('.clientes_frente'), pista = $('.casos_recorrido'), sueltas = $$('main > section').filter(function (x) { return x !== hero && x !== clientes; });
+    var rueda = { t: -1e4, paso: -1e4, delta: 0, firme: 0, libre: false }, sentidoFinal = 1, origen = -1, empuje = 0, tocando = false, dedo = null, quietud = 0;
+
+    function zonaDe(nombre, seccion) {
+      return zonas.filter(function (o) { return (nombre ? o.nombre === nombre : seccion.contains(o.zona)) && (!o.fija || o.fija()); })[0];
+    }
+    /* y: comienzo; fin: hasta dónde el scroll es libre (igual a y si la sección cabe en la pantalla); zona: si va paso a paso */
+    function paradas() {
+      var y = scrollY, H = alto(), max = document.documentElement.scrollHeight - innerHeight, lista = [];
+      var poner = function (nombre, a, b, zona) { a = Math.min(max, Math.max(0, a)); b = Math.min(max, b); lista.push({ nombre: nombre, y: a, fin: b - a > H * .08 ? b : a, zona: zona }); };
+      poner('hero', recorte > 0 ? 0 : H * PISO, 0);
+      var fijo = pista.getBoundingClientRect().top + y, casos = zonaDe('casos');
+      /* Clientes para con su título a la vista; si le falta mucho para caber en la pantalla, el resto se recorre */
+      var falta = cabecera.offsetHeight - (parseFloat(frente.style.getPropertyValue('--tope')) || 0);
+      falta = Math.max(0, falta); poner('clientes', fijo - falta, falta > H * .25 ? fijo : 0);
+      if (casos) poner('casos', casos.altura(0), 0, casos);
+      sueltas.forEach(function (x, i) {
+        var z = zonaDe('', x), c = x.getBoundingClientRect();
+        if (z) poner(z.nombre, z.altura(0), 0, z); else poner(x.id || 'seccion-' + i, c.top + y + 2, i === sueltas.length - 1 ? max : c.bottom + y - H);
+      });
+      return lista;
+    }
+    function enCurso(lista) { var k = 0; lista.forEach(function (p, i) { if (p.y <= scrollY + HOLGURA) k = i; }); return k; }
+    /* sigue dentro de la sección: en su comienzo, en su parte libre o en uno de los pasos de su zona */
+    function adentro(p) { return scrollY <= (p.zona ? p.zona.altura(p.zona.tope) : p.fin) + HOLGURA; }
+
+    /* Qué hacer con un gesto: una función, o nada si le toca al scroll normal o a la zona */
+    function decidir(sentido) {
+      if (!recorte) return null; /* la entrada del hero lleva su propio scroll */
+      var lista = paradas(), k = enCurso(lista), p = lista[k], z = p.zona, y = scrollY;
+      if (sentido > 0) {
+        if (!visto(p.nombre) || !lista[k + 1]) return null;
+        /* sección más alta que la pantalla: si falta poco se muestra su final; si falta mucho, scroll libre */
+        if (!z && y < p.fin - HOLGURA) return p.fin - y < alto() * .6 ? function () { viajar({ y: p.fin }, 1); } : null;
+        if (z && z.ocupado()) return function () {};
+        return function () { viajar(lista[k + 1], 1, z); };
+      }
+      if (!adentro(p)) return function () { viajar(p, -1); };
+      if (z && z.nombre !== 'casos' && z.destino() > 0) return function () { z.ir(0); };
+      if (!z && y - p.y > alto() * .6) return null;
+      if (!z && y > p.y + HOLGURA) return function () { viajar(p, -1); };
+      if (!k) return null;
+      return function () { viajar(lista[k - 1], -1, z); };
+    }
+    function viajar(p, sentido, sale) {
+      var z = p.zona, y = p.y, tiempos = sentido > 0 ? BAJA : SUBE;
+      if (sale) {
+        /* la zona está fija en pantalla: se salta a su borde sin que se note y desde ahí se mueve la página */
+        sale.vuelta = false; sale.queda = sentido > 0 ? sale.destino() : -1;
+        window.Continuum.saltar(sale.altura(sentido > 0 ? sale.tope : 0));
+      }
+      /* de abajo se entra por el final de la zona, que ya muestra su primer paso; al llegar se pone en el comienzo */
+      var porAbajo = z && sentido < 0 && scrollY > z.altura(z.tope);
+      if (porAbajo) { z.vuelta = true; y = z.altura(z.tope) - 2; }
+      var dura = Math.min(tiempos[1], Math.max(tiempos[0], Math.abs(y - scrollY) / alto() * .8));
+      hastaViaje = performance.now() + dura * 1000 + 80;
+      window.Continuum.ir(y, dura, sentido > 0 ? parejo : resorte);
+      setTimeout(function () { if (porAbajo) z.regresar(); }, dura * 1000 + 90);
+    }
+
+    /* Al quedar quieto entre dos secciones, el imán lleva a la que corresponde */
+    function acomodar() {
+      if (tocando || viajando() || !recorte || performance.now() > empuje + 2500) return;
+      var lista = paradas(), k = enCurso(lista), p = lista[k];
+      if (sentidoFinal < 0) { if (origen > k) viajar(lista[origen], 1); else if (!adentro(p)) viajar(p, -1); }
+      else if (!adentro(p) && visto(p.nombre) && lista[k + 1]) viajar(lista[k + 1], 1);
+    }
+    addEventListener('scroll', function () {
+      clearTimeout(quietud); if (viajando()) return;
+      quietud = setTimeout(acomodar, 180);
+      if (!recorte || performance.now() > empuje + 2500 || sentidoFinal < 0) return;
+      var lista = paradas(), k = enCurso(lista); /* se llegó bajando: la de antes queda vista (las zonas lo anotan en su último paso) */
+      if (k && !lista[k - 1].zona) recordar(lista[k - 1].nombre);
+    }, { passive: true });
+    function anotar(sentido) { sentidoFinal = sentido; empuje = performance.now(); }
+    function ajeno(e) { return e.target.closest && e.target.closest('.cabecera'); } /* el menú abierto tiene su propio scroll */
+    function tomar(e) { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); }
+
+    /* Casos: hacia los lados siempre se puede, y después de la primera bajada es la única forma de cambiar */
+    var lado = { t: -1e4, paso: -1e4, delta: 0 };
+    function enCasos() { var z = zonaDe('casos'), d = z ? z.lugar() : -1; return z && d > -.05 && d < z.tope + .05 ? z : null; }
+    function alLado(z, sentido) { var i = z.destino() + sentido; if (i >= 0 && i <= z.ultimo) z.ir(i); }
+
+    addEventListener('wheel', function (e) {
+      if (e.ctrlKey || ajeno(e)) return;
+      var ahora = performance.now(), z;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        if (!(z = enCasos()) || viajando()) return;
+        tomar(e);
+        var va = Math.abs(e.deltaX), giro = e.deltaX > 0 ? 1 : -1;
+        var otro = ahora - lado.t > 150 || giro !== lado.sentido || (va > lado.delta * 1.5 && va > 20); /* la inercia solo decae */
+        lado.t = ahora; lado.delta = va; lado.sentido = giro;
+        if (otro && ahora - lado.paso > RESPIRO && va > 2) { lado.paso = ahora; alLado(z, giro); }
+        return;
+      }
+      if (!e.deltaY) return;
+      var fuerza = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1), sentido = e.deltaY > 0 ? 1 : -1;
+      if (ahora - lado.t < 200) return tomar(e); /* cola de un gesto hacia el lado */
+      /* gesto nuevo: hubo una pausa, cambió de sentido, o la rueda sigue girando con la misma fuerza (la inercia, en cambio, decae) */
+      var nuevo = ahora - rueda.t > 150 || sentido !== rueda.sentido;
+      rueda.firme = !nuevo && fuerza >= rueda.delta && fuerza > 30 && ahora - rueda.paso > RESPIRO ? rueda.firme + 1 : 0;
+      if (rueda.firme >= 3) nuevo = true;
+      rueda.t = ahora; rueda.delta = fuerza; rueda.sentido = sentido;
+      if (viajando()) { rueda.libre = false; resto = { t: ahora, sentido: sentido, delta: fuerza }; return tomar(e); }
+      if (nuevo) {
+        var hacer = decidir(sentido);
+        anotar(sentido); rueda.paso = ahora; rueda.firme = 0; rueda.libre = !hacer; origen = enCurso(paradas());
+        if (hacer) { origen = -1; tomar(e); resto = { t: ahora, sentido: sentido, delta: fuerza }; hacer(); return; }
+      }
+      if (rueda.libre) { anotar(sentido); return; }
+      resto = { t: ahora, sentido: sentido, delta: fuerza }; tomar(e);
+    }, { passive: false, capture: true });
+
+    addEventListener('keydown', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || ajeno(e)) return;
+      if (e.target.closest && e.target.closest(e.key === ' ' ? 'a,button,input,textarea,select' : 'input,textarea,select')) return;
+      var z = /^Arrow(Left|Right)$/.test(e.key) && enCasos();
+      if (z) { e.preventDefault(); if (!viajando() && !z.ocupado()) alLado(z, e.key === 'ArrowRight' ? 1 : -1); return; }
+      var sentido = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+      if (!sentido) return;
+      if (viajando()) return tomar(e);
+      var hacer = decidir(sentido);
+      anotar(sentido); origen = enCurso(paradas());
+      if (hacer) { origen = -1; tomar(e); hacer(); }
+    }, true);
+
+    /* Dedo: el gesto se decide en su primer movimiento, antes de que el navegador empiece a mover la página */
+    document.body.setAttribute('data-lenis-prevent-touch', ''); /* si no, Lenis corta el viaje mientras el dedo sigue en la pantalla */
+    addEventListener('touchstart', function (e) {
+      tocando = true; clearTimeout(quietud);
+      dedo = e.touches.length > 1 || ajeno(e) ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, modo: '', hacer: null };
+    }, { passive: true, capture: true });
+    addEventListener('touchmove', function (e) {
+      if (!dedo || e.touches.length > 1) return;
+      var dx = dedo.x - e.touches[0].clientX, dy = dedo.y - e.touches[0].clientY, sentido = dy > 0 ? 1 : -1;
+      if (!dedo.modo) {
+        if (!dx && !dy) return;
+        if (viajando()) dedo.modo = 'toma';
+        else if (Math.abs(dx) > Math.abs(dy)) dedo.modo = 'lado';
+        else {
+          dedo.hacer = e.cancelable ? decidir(sentido) : null; dedo.sentido = sentido;
+          dedo.modo = dedo.hacer ? 'toma' : 'libre'; anotar(sentido); origen = enCurso(paradas());
+        }
+      }
+      if (dedo.modo === 'libre') { if (dy) empuje = performance.now(); return; }
+      if (dedo.modo === 'lado') { if (enCasos()) tomar(e); return; }
+      tomar(e);
+      if (dedo.hacer && dy * dedo.sentido > 24) { var hacer = dedo.hacer; dedo.hacer = null; origen = -1; hacer(); }
+    }, { passive: false, capture: true });
+    ['touchend', 'touchcancel'].forEach(function (t) {
+      addEventListener(t, function (e) {
+        tocando = e.touches.length > 0;
+        if (dedo && dedo.modo === 'libre') empuje = performance.now();
+        if (!tocando) { clearTimeout(quietud); quietud = setTimeout(acomodar, 180); }
+      }, { passive: true, capture: true });
+    });
+    return { paradas: paradas };
+  })();
+  window.Continuum.iman = iman;
 
   /* ---------- Casos: miniaturas que crecen a pantalla completa y un slider que mueve el scroll ---------- */
   var recorrido = $('.casos_recorrido'), frente = $('.clientes_frente'), titulo = $('.banda.is-invade'), pie = $('.casos_pie');
@@ -317,7 +482,7 @@
   function irCaso(i) {
     if (quieto) return verCaso(i);
     guia.vuelta = false; guia.queda = -1;
-    if (i < casos.length) { destino = Math.max(0, i); llegada = performance.now() + 1000; }
+    if (i < casos.length) { destino = Math.max(0, i); llegada = performance.now() + 1000; if (destino === casos.length - 1) recordar('casos'); }
     /* después del último, la flecha sigue a la sección de abajo */
     var y = scrollY + (i < casos.length ? recorrido.getBoundingClientRect().top + M.al * (CRECE + PASO * Math.max(0, i)) + 2 : $('#que-hacemos').getBoundingClientRect().top + 2);
     if (window.Continuum.ir) window.Continuum.ir(y, i < casos.length ? .9 : 1.2); else scrollTo({ top: y, behavior: 'smooth' });
@@ -339,11 +504,11 @@
         el.style.transform = lleno ? '' : 'translate(' + (x - m.x).toFixed(1) + 'px,' + (y - m.y).toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
       };
       var franja = h - M.franja * z * k, texto = tramo(a, .5, .95);
-      e.panel.style.visibility = e.cita.style.visibility = lleno || a > .05 ? '' : 'hidden';
+      e.panel.style.visibility = e.cita.style.visibility = e.metrica.style.visibility = lleno || a > .05 ? '' : 'hidden';
       e.panel.style.opacity = lleno ? '' : tramo(a, .05, .5).toFixed(3);
       e.panel.style.clipPath = lleno ? '' : M.celular ? 'inset(0 0 ' + (q.alto * (1 - z * abre)).toFixed(1) + 'px 0)' : 'inset(0 ' + ((M.an - w * abre) / 2).toFixed(1) + 'px 0 0)';
       poner(e.textos, q.textos, q.textos.x * z, q.textos.y * (M.celular ? z : alza), texto);
-      poner(e.metrica, q.metrica, q.metrica.x * z, M.celular ? q.metrica.y * z : franja + (q.metrica.y - M.al + M.franja) * z, texto);
+      poner(e.metrica, q.metrica, q.metrica.x * z, M.celular ? q.metrica.y * z : franja, tramo(a, .1, .6));
       poner(e.cita, q.cita, q.cita.x * z, M.celular ? h - (M.al - q.cita.y) * z * k : franja, tramo(a, .1, .6));
       e.logo.style.opacity = lleno ? '' : '0';
       /* el sello va en línea recta por la pantalla: de su esquina en la miniatura al lugar del logo. Se calcula en la pantalla
@@ -453,6 +618,8 @@
   caja.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) irCaso((quieto ? actual : destino) + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) <= 50 || Math.abs(dx) <= Math.abs(dy) * 1.5 || !(quieto || caja.classList.contains('es-llena'))) return;
+    var i = (quieto ? actual : destino) + (dx < 0 ? 1 : -1);
+    if (quieto || i < casos.length) irCaso(i); /* en el último, deslizar no sale de la sección */
   }, { passive: true });
 })();

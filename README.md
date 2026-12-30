@@ -26,12 +26,12 @@ Cada push a `main` publica el sitio en Cloudflare Pages, con el flujo [`publicar
 
 ## Páginas
 
-Son 43, todas en la raíz del proyecto.
+Son 40, todas en la raíz del proyecto.
 
 | Sección | Archivos |
 |---|---|
 | Home | `index.html` |
-| Servicios (8) | `estrategia-y-consultoria`, `diseno-de-experiencia`, `desarrollo-de-soluciones-digitales`, `integraciones-y-apis`, `inteligencia-artificial-y-datos`, `pagos-y-open-finance`, `evolucion-de-equipos-de-producto`, `staffing` |
+| Servicios (5) | `productos-y-servicios-digitales`, `ia-y-automatizacion`, `pagos-y-open-finance`, `arquitectura-integraciones-y-seguridad`, `equipos-de-producto` |
 | Industrias (6) | `banca-y-pagos`, `seguros`, `salud-e-isapres`, `afp-y-cajas-de-compensacion`, `transporte-y-energia`, `otras-industrias` |
 | Casos (11) | `casos` y 10 páginas `caso-*` |
 | Productos (2) | `10pay`, `10open` |
@@ -77,7 +77,7 @@ assets/           Imágenes, logos y video, en carpetas por tema
 
 ## El recorrido de la Home
 
-En la primera visita, casos, servicios y "Cómo trabajamos" avanzan paso a paso con el scroll. Cuando alguien completa una sección, el navegador lo recuerda y desde ahí un solo gesto pasa a la siguiente.
+En la primera visita, casos, servicios y "Cómo trabajamos" avanzan paso a paso con el scroll. Cuando alguien completa una sección, el navegador lo recuerda y desde ahí un gesto hacia abajo pasa a la siguiente. Hacia arriba, cada gesto vuelve al comienzo de la sección o a la anterior. Los casos ya vistos se cambian con gestos hacia los lados o con las flechas.
 
 Para ver el recorrido otra vez, abre <http://localhost:4321/index.html?recorrido=1>.
 

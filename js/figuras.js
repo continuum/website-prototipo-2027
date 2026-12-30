@@ -15,28 +15,20 @@
   function caja(a0, a1, b0, b1, z0, z1, tono) { var f = []; for (var a = a0; a <= a1; a++) for (var b = b0; b <= b1; b++) for (var z = z0; z <= z1; z++) f.push([a, b, z, tono]); return f; }
   function unir() { return Array.prototype.concat.apply([], arguments); }
 
-  /* Estrategia: un camino que sube hasta la meta, entre otras opciones */
-  var estrategia = unir([[0, 4, 0, W], [1, 5, 0, W], [0, 2, 0, W], [6, 3, 0, W], [5, 2, 0, W], [4, 0, 0, W], [5, 1, 0, W], [2, 6, 0, W]],
-    columna(5, 5, 1, L), columna(4, 5, 1, L), columna(4, 4, 2, L), columna(3, 4, 2, L), columna(3, 3, 3, V), columna(2, 3, 3, V), columna(2, 2, 5, V, A));
-  /* Diseño: una pantalla, con su cabecera, su imagen, sus tarjetas y su botón */
-  var diseno = unir(caja(1, 5, 0, 0, 0, 0, T), caja(1, 5, 1, 2, 0, 0, A), caja(1, 2, 3, 4, 0, 0, L), caja(3, 3, 3, 4, 0, 0, W), caja(4, 5, 3, 4, 0, 0, G), caja(1, 3, 5, 5, 0, 0, W), caja(4, 5, 5, 5, 0, 0, V), [[4, 1, 1, W], [5, 5, 1, V], [1, 3, 1, L]]);
-  /* Desarrollo: el signo del código, de pie sobre su base */
-  var desarrollo = unir(caja(0, 6, 3, 4, 0, 0, T), [[2, 3, 5, V], [1, 3, 4, V], [0, 3, 3, V], [1, 3, 2, V], [2, 3, 1, V], [3, 3, 2, W], [3, 3, 3, W], [3, 3, 4, W], [4, 3, 5, A], [5, 3, 4, A], [6, 3, 3, A], [5, 3, 2, A], [4, 3, 1, A]]);
-  /* Integraciones: un centro conectado con lo que lo rodea */
+  /* Productos y servicios digitales: una pantalla, con su cabecera, su imagen, sus tarjetas y su botón */
+  var productos = unir(caja(1, 5, 0, 0, 0, 0, T), caja(1, 5, 1, 2, 0, 0, A), caja(1, 2, 3, 4, 0, 0, L), caja(3, 3, 3, 4, 0, 0, W), caja(4, 5, 3, 4, 0, 0, G), caja(1, 3, 5, 5, 0, 0, W), caja(4, 5, 5, 5, 0, 0, V), [[4, 1, 1, W], [5, 5, 1, V], [1, 3, 1, L]]);
+  /* Arquitectura, integraciones y seguridad: un centro conectado con lo que lo rodea */
   var integracion = unir(caja(2, 4, 2, 4, 0, 1, V), [[3, 3, 2, L], [1, 3, 0, T], [5, 3, 0, T], [3, 1, 0, T], [3, 5, 0, T]], columna(0, 3, 2, W), columna(6, 3, 2, A), columna(3, 0, 2, A), columna(3, 6, 2, W));
-  /* Inteligencia artificial: un procesador con sus patas y datos que salen del centro */
+  /* IA y automatización: un procesador con sus patas y datos que salen del centro */
   var ia = unir(caja(1, 5, 1, 1, 0, 0, T), caja(1, 5, 5, 5, 0, 0, T), caja(1, 1, 2, 4, 0, 0, T), caja(5, 5, 2, 4, 0, 0, T), caja(2, 4, 2, 4, 1, 1, V), [[3, 3, 2, L], [3, 3, 3, A]]);
   [1, 3, 5].forEach(function (k) { ia.push([k, 0, 0, G], [k, 6, 0, G], [0, k, 0, G], [6, k, 0, G]); });
   /* Pagos: una tarjeta y monedas que se apilan */
   var pagos = unir(caja(0, 6, 0, 0, 0, 0, A), caja(0, 6, 1, 1, 0, 0, T), caja(0, 0, 2, 3, 0, 0, A), [[1, 2, 0, L]], caja(1, 1, 3, 3, 0, 0, A), caja(2, 6, 2, 3, 0, 0, A), columna(1, 6, 4, V, L), columna(3, 6, 3, V, L), columna(5, 6, 2, V, L));
-  /* Evolución: cada etapa parte más arriba que la anterior */
-  var evolucion = [];
-  [1, 2, 3, 4, 5].forEach(function (h, i) { evolucion = unir(evolucion, columna(2, 5 - i, h, i < 3 ? V : A, i ? 0 : L), columna(4, 5 - i, Math.ceil(h / 2), W)); });
-  /* Staffing: un equipo al que se suma alguien más */
-  var staffing = [];
-  [1, 3, 5].forEach(function (a) { [1, 3, 5].forEach(function (b) { if (a !== 5 || b !== 3) staffing.push([a, b, 0, W], [a, b, 1, a + b === 4 ? A : T]); }); });
-  staffing.push([6, 3, 0, V], [6, 3, 1, L]);
-  var SERVICIOS = [estrategia, diseno, desarrollo, integracion, ia, pagos, evolucion, staffing];
+  /* Equipos de producto: un equipo al que se suma alguien más */
+  var equipos = [];
+  [1, 3, 5].forEach(function (a) { [1, 3, 5].forEach(function (b) { if (a !== 5 || b !== 3) equipos.push([a, b, 0, W], [a, b, 1, a + b === 4 ? A : T]); }); });
+  equipos.push([6, 3, 0, V], [6, 3, 1, L]);
+  var SERVICIOS = [productos, ia, pagos, integracion, equipos]; /* en el orden de la lista */
 
   /* ---------- El dibujo ---------- */
   var mezcla = function (a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
@@ -182,7 +174,7 @@
       activo = i; figura.poner(SERVICIOS[i]);
       filas.forEach(function (g, k) { g.classList.toggle('es-activo', k === i); });
     }
-    /* La sección fija: cada gesto de scroll pasa al servicio siguiente. lugar(): 0 es el primero y 7 el último */
+    /* La sección fija: cada gesto de scroll pasa al servicio siguiente. lugar(): 0 es el primero y 4 el último */
     var pista = $('.servicios_recorrido'), ultimo = filas.length - 1, COLA = .4, GESTO = .7; /* pausa al final, en pasos; segundos por paso */
     var destino = 0, llegada = 0, freno = null, raton = { x: 0, y: 0 };
     /* manda el scroll: el mouse quieto sobre la lista no lo contradice */
@@ -198,7 +190,7 @@
     }
     /* Lo que necesita porPasos. vuelta: se viene de abajo y se muestra el primer servicio */
     var guia = {
-      nombre: 'servicios', altura: altura, vuelta: false, asoma: .4, zona: tabla, ultimo: ultimo, cola: COLA, lugar: lugar, ir: irA, respiro: GESTO * 1000, margen: .01,
+      nombre: 'servicios', fija: fija, altura: altura, vuelta: false, asoma: .4, zona: tabla, ultimo: ultimo, cola: COLA, lugar: lugar, ir: irA, respiro: GESTO * 1000, margen: .01,
       destino: function () { return destino; }, ocupado: function () { return performance.now() < llegada; },
       primero: function () {
         destino = 0; llegada = performance.now() + 200;

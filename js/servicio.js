@@ -10,9 +10,9 @@
   /* ---------- DATOS ----------
      portada: la figura de cuadros, de hasta 8 de alto y 9 de ancho. 1 es el color del texto, 2 el de detalle y . nada
      hojas: opcional, la misma figura con lo que se le escribe encima. Se escribe de a un cuadro, en orden de lectura, se borra y sigue la próxima
-     frentes: la figura y en qué se convierte. Cubos [a, b, z, tono], de 0 a 6
+     frentes: un subservicio cada uno, en el orden de la página: la figura y en qué se convierte. Cubos [a, b, z, tono], de 0 a 6
      etapas: lo que agrega cada etapa de la metodología, [a, b, alto, desde]. Los cubos van de 0 a 6; desde es la altura en que parte, 0 si no se indica */
-  var DATOS = {};
+  var DATOS = {}, FIG = {}; /* FIG: la figura de cada subservicio, dos momentos */
 
   var TONOS = { W: W, G: G, T: T, V: V, L: L, A: A };
   /* un dibujo de pie: filas de arriba hacia abajo, cada letra un tono y . nada */
@@ -22,12 +22,8 @@
     return f;
   };
 
-  /* ---------- Estrategia y consultoría ---------- */
+  /* ---------- Diagnóstico e investigación ---------- */
   (function () {
-    /* la meta: un cerro en escalones y la bandera, que sube hasta la punta */
-    var cima = function (z) { return unir(caja(0, 6, 0, 6, 0, 0, W), caja(1, 5, 1, 5, 1, 1, W), caja(2, 4, 2, 4, 2, 2, L), caja(3, 3, 3, 3, 3, 6, T), caja(4, 6, 3, 3, z, z + 1, V)); };
-    /* el tamaño de la oportunidad: las barras suben y la última se despega */
-    var barras = function (alto) { return unir.apply(null, [caja(4, 5, 0, 6, 0, 0, T)].concat(alto.map(function (h, i) { return caja(4, 5, 6 - 2 * i, 6 - 2 * i, 1, h, i === 3 ? V : A); }))); };
     /* una persona, y luego dos que conversan */
     var persona = function (filas, a, b, tono) {
       var f = [];
@@ -45,51 +41,20 @@
       });
       return unir(suelo, caja(5, 5, 2, 2, 1, 2, V), caja(4, 6, 2, 2, 3, 5, V).map(function (c) { return c[0] === 5 && c[2] === 4 ? [5, 2, 4, W] : c; }));
     };
-    var FRENTES = [[cima(3), cima(5)], [barras([1, 1, 2, 2]), barras([1, 2, 3, 5])], [una, dos], [mapa(2), mapa(8)]];
-    var ETAPAS = [
-      { tono: V, punta: L, pone: [[6, 6, 1], [5, 6, 1], [6, 5, 1], [5, 5, 1]] },
-      { tono: V, punta: L, pone: [[6, 4, 1], [6, 3, 2], [5, 3, 2], [6, 2, 2], [5, 2, 2]] },
-      { tono: V, punta: L, pone: [[4, 3, 2], [3, 3, 3], [2, 3, 3], [3, 2, 3], [2, 2, 3]] },
-      { tono: A, punta: A, pone: [[1, 2, 3], [1, 1, 4], [0, 1, 4], [1, 0, 4], [0, 0, 4]] },
-      { tono: L, punta: L, pone: [[3, 6, 1], [2, 5, 1], [1, 5, 1], [0, 4, 1], [0, 3, 1]] }
-    ];
-    DATOS.consultoria = {
-      /* un cuaderno: la espiral a la izquierda y, en cada hoja, puntos con su línea */
-      portada: ['.111111', '2111111', '.111111', '2111111', '.111111', '2111111', '.111111', '.111111'],
-      hojas: [
-        ['.111111', '2111111', '.12...1', '2111111', '.12..11', '2111111', '.12...1', '.111111'],
-        ['.111111', '2111111', '.12..11', '2111111', '.12...1', '2111111', '.12..11', '.111111']
-      ],
-      frentes: FRENTES, etapas: ETAPAS };
+    FIG.hoja = [mapa(2), mapa(8)]; FIG.investigacion = [una, dos];
   })();
 
-  /* ---------- Diseño de experiencia ---------- */
+  /* ---------- Diseño de servicio y prototipos ---------- */
   (function () {
-    /* alguien pregunta y le responden */
-    var PREGUNTA = ['AAAAAAA', 'AWAWAWA', 'AAAAAAA', '.A.....'], RESPUESTA = ['VVVVVV', 'VWWWWV', 'VVVVVV', '....V.'];
-    var pregunta = pie(PREGUNTA, 0, 3), conversan = unir(pie(PREGUNTA, 0, 0), pie(RESPUESTA, 1, 6));
     /* una tienda: sale el toldo y llega una persona */
     var tienda = unir(caja(0, 6, 2, 6, 0, 0, W), caja(0, 6, 2, 2, 1, 3, A).map(function (c) { return c[0] === 3 && c[2] < 3 ? [3, 2, c[2], T] : c; }), caja(0, 6, 2, 2, 4, 4, T));
     var abierta = unir(tienda, caja(0, 6, 3, 4, 4, 4, V).map(function (c) { return [c[0], c[1], 4, c[0] % 2 ? W : V]; }), columna(3, 6, 4, V, L).slice(1));
-    /* la misma pantalla en gris y con su imagen, sus textos y su botón */
-    var vacia = pie(['TTTTT', 'TGGGT', 'TGGGT', 'TGGGT', 'TGGGT', 'TGGGT', 'TTTTT'], 2, 5), movil = pie(['TTTTT', 'TAAAT', 'TAAAT', 'TWWWT', 'TWWWT', 'TVVVT', 'TTTTT'], 2, 5);
     /* el boceto se puede reproducir */
     var boceto = pie(['GGGGGGG', 'GWWWWWG', 'GWGGGWG', 'GWWWWWG', 'GWGGWWG', 'GWWWWWG', 'GGGGGGG'], 1, 5), funciona = pie(['TTTTTTT', 'TVWVVVT', 'TVWWVVT', 'TVWWWVT', 'TVWWVVT', 'TVWVVVT', 'TTTTTTT'], 1, 5);
-    DATOS.diseno = {
-      portada: ['111111112', '.........', '2222.1111', '2222.111.', '2222.....', '2222.11..'], /* una página: cabecera, imagen, textos y botón */
-      frentes: [[pregunta, conversan], [tienda, abierta], [vacia, movil], [boceto, funciona]],
-      /* personas, una base común, el marco de la pantalla, su contenido y los componentes listos */
-      etapas: [
-        { tono: V, punta: L, pone: [[0, 6, 1], [2, 6, 1], [4, 6, 1], [6, 6, 1]] },
-        { tono: V, punta: V, pone: [0, 1, 2, 3, 4, 5, 6].reduce(function (f, a) { return f.concat([[a, 2, 1], [a, 3, 1], [a, 4, 1]]); }, []) },
-        { tono: V, punta: L, pone: [[2, 3, 4, 1], [6, 3, 4, 1], [3, 3, 1, 4], [4, 3, 1, 4], [5, 3, 1, 4]] },
-        { tono: A, punta: A, pone: [[3, 3, 3, 1], [4, 3, 3, 1], [5, 3, 3, 1]] },
-        { tono: L, punta: L, pone: [[0, 4, 1, 1], [2, 4, 1, 1], [3, 4, 1, 1], [6, 4, 2, 1], [1, 2, 1, 1]] }
-      ]
-    };
+    FIG.servicio = [tienda, abierta]; FIG.prototipo = [boceto, funciona];
   })();
 
-  /* ---------- Los demás servicios ---------- */
+  /* ---------- Los demás subservicios y los DATOS de cada servicio ---------- */
   (function () {
     var sube = function (f, n) { return f.map(function (c) { return [c[0], c[1], c[2] + n, c[3]]; }); };
     var cambia = function (f, de, a) { return f.map(function (c) { return c[3] === de ? [c[0], c[1], c[2], a] : c; }); };
@@ -100,46 +65,52 @@
     var piso = function (a0, a1, b0, b1, alto, desde) { var f = []; for (var a = a0; a <= a1; a++) for (var b = b0; b <= b1; b++) f.push([a, b, alto, desde || 0]); return f; };
     var esquinas = function (n, m, alto, desde) { return [[n, n, alto, desde || 0], [m, n, alto, desde || 0], [n, m, alto, desde || 0], [m, m, alto, desde || 0]]; };
 
-    /* Desarrollo: una web que suma el teléfono; una nube que se conecta; un bloque viejo que se separa en módulos; una revisión aprobada */
+    /* Productos: una web que suma el teléfono. Y para Arquitectura: una nube que se conecta; un bloque viejo que se separa en módulos; una revisión aprobada */
     var web = pie(['TTTTTTT', 'TAAAAAT', 'TAAAAAT', 'TWWGGWT', 'TWWGGWT', 'TTTTTTT'], 0, 4), fono = pie(['TTTTT', 'TVVVT', 'TVVVT', 'TWWWT', 'TTTTT'], 2, 6);
     var nube = pie(['..WWW..', '.WWWWW.', 'WWWWWWW', 'WWWWWWW'], 0, 3);
     var modulos = unir(caja(0, 1, 0, 1, 0, 2, A), caja(5, 6, 0, 1, 0, 1, V), caja(0, 1, 5, 6, 0, 1, V), caja(5, 6, 5, 6, 0, 0, L), caja(2, 4, 2, 4, 0, 0, T), caja(3, 3, 3, 3, 1, 1, W));
     var lamina = ['WWWWWWW', 'WWWWWWV', 'WWWWWVV', 'WVWWVVW', 'WVVVVWW', 'WWVVWWW', 'WWWWWWW'];
-    DATOS.desarrollo = {
+    FIG.desarrollo = [web, unir(web, fono)];
+    FIG.nube = [sube(nube, 1), unir(sube(nube, 3), columna(1, 3, 2, V, L), columna(3, 3, 2, A), columna(5, 3, 2, V, L))];
+    FIG.modulos = [caja(1, 5, 1, 5, 0, 2, T), modulos]; FIG.qa = [pie(lamina.map(function (f) { return f.replace(/V/g, 'G'); }), 0, 4), pie(lamina, 0, 4)];
+    /* Evolución continua: una vuelta plana que en cada ciclo queda más arriba */
+    var VUELTA = [[1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [5, 4], [5, 3], [5, 2], [5, 1], [4, 1], [3, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 4]];
+    var espiral = function (alto) { return VUELTA.reduce(function (f, q, i) { var h = 1 + Math.floor(i * alto / 15); return f.concat(columna(q[0], q[1], h, i % 2 ? V : A, alto ? L : W)); }, []); };
+    FIG.evolucion = [espiral(0), espiral(5)];
+    DATOS.productos = {
       portada: ['..1..21..', '.1...2.1.', '1...2...1', '.1.2...1.', '..12..1..'], /* el signo del código */
-      frentes: [[web, unir(web, fono)], [sube(nube, 1), unir(sube(nube, 3), columna(1, 3, 2, V, L), columna(3, 3, 2, A), columna(5, 3, 2, V, L))],
-        [caja(1, 5, 1, 5, 0, 2, T), modulos], [pie(lamina.map(function (f) { return f.replace(/V/g, 'G'); }), 0, 4), pie(lamina, 0, 4)]],
+      frentes: [FIG.hoja, FIG.investigacion, FIG.servicio, FIG.prototipo, FIG.desarrollo, FIG.evolucion],
       /* el terreno, los pilares, los pisos, el techo y una ampliación */
       etapas: [{ tono: V, punta: V, pone: piso(1, 5, 1, 5, 1) }, { tono: A, punta: L, pone: esquinas(1, 5, 3, 1).concat([[3, 5, 3, 1], [5, 3, 3, 1]]) },
         { tono: V, punta: L, pone: piso(2, 4, 2, 4, 3, 1) }, { tono: A, punta: A, pone: piso(1, 5, 1, 5, 1, 4) }, { tono: L, punta: L, pone: piso(2, 4, 2, 4, 1, 5) }]
     };
 
-    /* Integraciones: unas llaves de código; dos bloques que se unen; una caja con piezas; perillas que se ajustan */
-    var LLAVES = ['.VV.AA.', '.V...A.', '.V...A.', 'V.....A', '.V...A.', '.V...A.', '.VV.AA.'];
+    /* Arquitectura: una nube que se conecta; dos bloques que se unen; un bloque viejo que se separa; un candado que se cierra; una revisión aprobada */
     var separados = unir(caja(0, 1, 2, 4, 0, 2, A), caja(5, 6, 2, 4, 0, 2, V));
-    var kit = caja(1, 5, 1, 5, 0, 1, T);
-    var perillas = function (x) { var f = []; [0, 3, 6].forEach(function (a, i) { for (var z = 0; z < 7; z++) f.push([a, 3, z, z === x[i] ? [V, A, V][i] : G]); f.push([a, 4, x[i], [V, A, V][i]]); }); return f; };
-    DATOS.integraciones = {
+    FIG.apis = [separados, unir(separados, caja(2, 4, 3, 3, 1, 1, L))];
+    FIG.candado = [pie(['..TTT..', '.T...T.', '.T.....', 'GGGGGGG', 'GGGTGGG', 'GGGTGGG', 'GGGGGGG'], 0, 4), pie(['..TTT..', '.T...T.', '.T...T.', 'VVVVVVV', 'VVVTVVV', 'VVVTVVV', 'VVVVVVV'], 0, 4)];
+    DATOS.arquitectura = {
       portada: ['111111...', '1....1...', '1..222222', '1..2.1..2', '111211..2', '...2....2', '...222222'], /* dos eslabones */
-      frentes: [[pie(LLAVES, 0, 3), unir(pie(LLAVES, 0, 3), pie(['WWW', '...', 'WWW'], 2, 3).map(function (c) { return [c[0], c[1], c[2] + 2, c[3]]; }))],
-        [separados, unir(separados, caja(2, 4, 3, 3, 1, 1, L))], [kit, unir(kit, columna(1, 1, 3, V, L).map(function (c) { return [c[0], c[1], c[2] + 2, c[3]]; }), sube(columna(4, 1, 2, A), 2), sube(caja(3, 4, 4, 4, 0, 0, W), 2), sube(columna(1, 4, 1, V), 2))],
-        [perillas([1, 1, 1]), perillas([5, 2, 4])]],
+      frentes: [FIG.nube, FIG.apis, FIG.modulos, FIG.candado, FIG.qa],
       /* los sistemas de hoy, el centro, las conexiones, sus guías y el control */
       etapas: [{ tono: V, punta: L, pone: esquinas(0, 6, 2) }, { tono: A, punta: A, pone: piso(2, 4, 2, 4, 1) },
         { tono: V, punta: V, pone: [[1, 1, 1], [5, 1, 1], [1, 5, 1], [5, 5, 1], [1, 0, 1], [0, 1, 1], [5, 6, 1], [6, 5, 1], [5, 0, 1], [6, 1, 1], [0, 5, 1], [1, 6, 1]] },
         { tono: L, punta: L, pone: esquinas(0, 6, 1, 2) }, { tono: A, punta: L, pone: [[3, 3, 3, 1]] }]
     };
 
-    /* Inteligencia artificial: una ampolleta que se enciende; datos sueltos que se ordenan; un asistente que despierta; una pantalla con chispa */
+    /* IA: una ampolleta que se enciende; una línea que procesa sola; un asistente que despierta; una pantalla con chispa; datos sueltos que se ordenan */
     var AMPOLLETA = ['.VVVVV.', 'VVLVVVV', 'VLVVVVV', '.VVVVV.', '..VVV..', '..TTT..', '..TTT..'];
     var sueltos = [[0, 0, 0, A], [2, 1, 0, V], [5, 0, 0, A], [6, 2, 0, L], [1, 3, 0, V], [4, 3, 0, A], [0, 5, 0, L], [3, 5, 0, V], [6, 5, 0, A], [5, 6, 0, V], [2, 6, 0, A], [3, 2, 1, L], [4, 4, 1, V]];
     var capas = unir(caja(1, 5, 1, 5, 0, 1, A), caja(1, 5, 1, 5, 2, 2, W), caja(1, 5, 1, 5, 3, 4, V));
     var ROBOT = ['...G...', 'AAAAAAA', 'ATTATTA', 'AAAAAAA', 'AWWWWWA', 'AAAAAAA'];
+    /* la cinta, el portal y las cajas: entran blancas y salen verdes */
+    var linea = unir(caja(0, 6, 2, 4, 0, 0, T), caja(3, 3, 1, 1, 0, 4, A), caja(3, 3, 5, 5, 0, 4, A), caja(3, 3, 1, 5, 5, 5, A)), bulto = function (a, tono) { return caja(a, a + 1, 2, 3, 1, 2, tono); };
+    var procesa = [unir(linea, bulto(0, W)), unir(linea, bulto(0, W), bulto(5, V))];
     DATOS.ia = {
       portada: ['.1.1.1.', '1111111', '.12221.', '1122211', '.12221.', '1111111', '.1.1.1.'], /* un procesador */
-      frentes: [[pie(AMPOLLETA.map(function (f) { return f.replace(/[VL]/g, 'W'); }), 0, 4), pie(AMPOLLETA, 0, 4)], [sueltos, capas],
+      frentes: [[pie(AMPOLLETA.map(function (f) { return f.replace(/[VL]/g, 'W'); }), 0, 4), pie(AMPOLLETA, 0, 4)], procesa,
         [pie(ROBOT, 0, 4), pie(ROBOT.map(function (f) { return f.replace(/G/, 'L').replace(/T/g, 'V'); }), 0, 4)],
-        [pie(['TTTTT', 'TWWWT', 'TWWWT', 'TWWWT', 'TWWWT', 'TWWWT', 'TTTTT'], 1, 4), pie(['TTTTT', 'TWVWT', 'TVVVT', 'TWVWT', 'TWWWT', 'TAAAT', 'TTTTT'], 1, 4)]],
+        [pie(['TTTTT', 'TWWWT', 'TWWWT', 'TWWWT', 'TWWWT', 'TWWWT', 'TTTTT'], 1, 4), pie(['TTTTT', 'TWVWT', 'TVVVT', 'TWVWT', 'TWWWT', 'TAAAT', 'TTTTT'], 1, 4)], [sueltos, capas]],
       /* el problema al centro, los datos alrededor, dos alternativas, la elegida que crece y lo que queda en el equipo */
       etapas: [{ tono: V, punta: V, pone: piso(2, 4, 2, 4, 1) }, { tono: A, punta: A, pone: [[0, 1, 1], [0, 3, 1], [0, 5, 1], [6, 1, 1], [6, 3, 1], [6, 5, 1], [1, 0, 1], [3, 0, 1], [5, 0, 1], [1, 6, 1], [3, 6, 1], [5, 6, 1]] },
         { tono: L, punta: L, pone: [[2, 2, 2, 1], [4, 4, 1, 1]] }, { tono: V, punta: L, pone: [[3, 3, 4, 1], [3, 2, 2, 1], [2, 3, 2, 1]] }, { tono: A, punta: L, pone: esquinas(1, 5, 2) }]
@@ -158,34 +129,24 @@
         { tono: V, punta: L, pone: [[0, 5, 1, 1], [2, 5, 2, 1], [4, 5, 3, 1], [6, 5, 4, 1]] }, { tono: L, punta: L, pone: [[1, 1, 1, 2], [2, 1, 1, 2]] }]
     };
 
-    /* Evolución: un organigrama; una meta con sus anillos; alguien que acompaña a crecer; un indicador que avanza */
+    /* Equipos: un organigrama; alguien que acompaña a crecer; un indicador que avanza; una persona que se suma; una célula completa */
     var raiz = pie(['..VVV..', '..VVV..', '.......', '.......', 'GG.GG.G'], 0, 3), arbol = pie(['..VVV..', '..VVV..', '...T...', 'TTTTTTT', 'T..T..T', 'AA.AA.A', 'AA.AA.A'].map(function (f) { return f; }), 0, 3);
-    var anillos = unir(caja(0, 6, 0, 6, 0, 0, W), caja(1, 5, 1, 5, 1, 1, A), caja(2, 4, 2, 4, 2, 2, W));
-    DATOS.evolucion = {
+    var celula = unir(alguien(0, 1, A), alguien(4, 1, V), alguien(2, 5, V));
+    DATOS.equipos = {
       portada: ['......22', '......22', '...11.22', '...11.22', '11.11.22', '11.11.22'], /* cada tramo más arriba */
-      frentes: [[raiz, arbol], [anillos, unir(anillos, columna(3, 3, 3, V, L).map(function (c) { return [3, 3, c[2] + 3, c[3]]; }))],
+      frentes: [[raiz, arbol],
         [unir(grande(2, 1, V), alguien(0, 6, G, W)), unir(grande(2, 1, V), sube(alguien(0, 6, A), 1), caja(0, 2, 6, 6, 0, 0, L))],
-        [pie(['.WWWWW.', 'WV....W', 'W.V...W', 'W..T..W', 'WWWWWWW'], 0, 4), pie(['.WWWWW.', 'V....VW', 'V...V.W', 'V..T..W', 'WWWWWWW'], 0, 4)]],
+        [pie(['.WWWWW.', 'WV....W', 'W.V...W', 'W..T..W', 'WWWWWWW'], 0, 4), pie(['.WWWWW.', 'V....VW', 'V...V.W', 'V..T..W', 'WWWWWWW'], 0, 4)],
+        [grande(1, 3, G, W), grande(1, 3, V)], [alguien(0, 1, A), celula]],
       /* una escalera: cada etapa deja al equipo un peldaño más arriba */
       etapas: [0, 1, 2, 3, 4].map(function (i) { return { tono: i % 2 ? A : V, punta: L, pone: piso(5 - i, 5 - i, 1, 5, i + 1) }; })
-    };
-
-    /* Staffing: una persona que se suma; una célula completa; un equipo que entrega su producto */
-    var celula = unir(alguien(0, 1, A), alguien(4, 1, V), alguien(2, 5, V));
-    DATOS.staffing = {
-      portada: ['.111.....', '.111.....', '.........', '11111..2.', '11111.222', '11111..2.'], /* una persona más */
-      frentes: [[grande(1, 3, G, W), grande(1, 3, V)], [alguien(0, 1, A), celula],
-        [unir(alguien(0, 1, A), alguien(4, 1, V)), unir(alguien(0, 1, A), alguien(4, 1, V), pie(['TTTTTTT', 'TVVWWWT', 'TTTTTTT'], 0, 5))]],
-      /* el equipo de siempre, el lugar que falta, quien llega, cómo se conecta y cómo crece */
-      etapas: [{ tono: A, punta: L, pone: [[1, 1, 3], [3, 1, 3], [5, 1, 3], [1, 3, 3], [5, 3, 3]] }, { tono: L, punta: L, pone: [[3, 3, 1], [3, 5, 1]] },
-        { tono: V, punta: L, pone: [[3, 3, 2, 1]] }, { tono: V, punta: V, pone: [[2, 3, 1], [4, 3, 1], [3, 2, 1], [2, 1, 1], [4, 1, 1]] }, { tono: V, punta: L, pone: [[3, 5, 2, 1], [3, 4, 1]] }]
     };
 
     /* las páginas que no son servicios solo usan la portada */
     DATOS.lisa = { frentes: [], etapas: [] };
   })();
 
-  var datos = DATOS[$('.portada').getAttribute('data-servicio')] || DATOS.consultoria;
+  var datos = DATOS[$('.portada').getAttribute('data-servicio')] || DATOS.lisa;
   var FRENTES = datos.frentes, ETAPAS = datos.etapas;
   var APAGADO = [58, 68, 98]; /* las etapas que no están seleccionadas */
 

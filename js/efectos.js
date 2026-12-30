@@ -11,7 +11,7 @@
     lenis = new window.Lenis({ lerp: 0.11 });
     (function cuadro(t) { lenis.raf(t); requestAnimationFrame(cuadro); })(performance.now());
   }
-  C.ir = function (y, duracion) { if (lenis) lenis.scrollTo(y, { duration: duracion }); else scrollTo({ top: y, behavior: 'smooth' }); };
+  C.ir = function (y, duracion, curva) { if (lenis) lenis.scrollTo(y, curva ? { duration: duracion, easing: curva } : { duration: duracion }); else scrollTo({ top: y, behavior: 'smooth' }); };
   C.saltar = function (y) { if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo({ top: y, behavior: 'instant' }); }; /* sin recorrido */
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');

@@ -146,18 +146,18 @@ html{overflow-anchor:none}
   .casos_linea::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#00CA54,#1C46D2);transform-origin:left;scale:var(--avance,0) 1}
   .js .casos:not(.es-llena) .casos_controles{pointer-events:none}
 }
-.caso_panel,.caso_cita{-webkit-backdrop-filter:blur(1rem) saturate(1.2);backdrop-filter:blur(1rem) saturate(1.2)}
+.caso_panel,.caso_metrica{-webkit-backdrop-filter:blur(1rem) saturate(1.2);backdrop-filter:blur(1rem) saturate(1.2)}
 
 /* ---------- Qué hacemos ---------- */
 
 /* La sección se fija a pantalla completa y cada gesto de scroll pasa al servicio siguiente (figuras.js).
-   El alto del recorrido son 7 pasos y una pausa corta al final. En pantallas muy bajas queda como una sección normal */
+   El alto del recorrido son 4 pasos y una pausa corta al final. En pantallas muy bajas queda como una sección normal */
 @media (prefers-reduced-motion:no-preference) and (min-height:38rem){
-  .js .servicios_recorrido{height:calc(100vh + 7.4*45vh);height:calc(100svh + 7.4*45svh)}
+  .js .servicios_recorrido{height:calc(100vh + 4.4*45vh);height:calc(100svh + 4.4*45svh)}
   .js .servicios{position:sticky;top:0;height:100vh;height:100svh;grid-template-rows:auto auto minmax(0,1fr) auto}
   .js .servicios_banda{padding-top:6.5rem} /* el menú y un poco de aire */
   .js .servicios_cabeza{padding-top:clamp(1.25rem,12vh - 3.25rem,3.5rem);padding-bottom:1.5rem}
-  /* las ocho filas se reparten el alto que queda */
+  /* las cinco filas se reparten el alto que queda */
   .js .servicios_lista{display:flex;flex-direction:column}
   .js .servicio{flex:1 1 auto;align-content:center;padding:.125rem 0}
   .js .servicio_nombre{font-size:1.375rem}
