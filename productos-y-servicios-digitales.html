@@ -105,8 +105,9 @@
        5. casos: dos testimonios, con la foto y el logo de cada uno
        6. en cada proyecto: cuatro acuerdos, cada uno con su pila (is-cierre, is-aparte, is-borrador, is-ritmo o is-inicio)
        7. metodología: título y etapas; tantas etapa como proceso_paso (con su nombre) y como etapas en DATOS
-       8. consultores: dos
-       9. contacto: la pregunta y su bajada -->
+       8. blog: tres artículos relacionados, con las tarjetas de blog.html
+       9. consultores: tres
+      10. contacto: la pregunta y su bajada -->
   <section class="portada is-mosaico is-menta" data-servicio="productos" aria-label="Productos y servicios digitales" data-brillo>
     <div class="portada_marco" aria-hidden="true"><img class="portada_foto is-v-revision" src="assets/video/revision.jpg" alt=""><img class="portada_foto is-v-codigo" src="assets/video/codigo.jpg" alt=""><canvas class="portada_cuadros"></canvas></div>
     <div class="contenedor portada_contenido">
@@ -186,12 +187,27 @@
     </div>
   </section>
 
+  <!-- ===== Blog: tres artículos relacionados. Las tarjetas son las de blog.html ===== -->
+  <section id="blog" class="seccion is-blanca" aria-label="Blog">
+    <div class="contenedor is-seccion">
+      <div class="encabezado"><h2 class="titulo">Desde nuestro blog<span class="punto">.</span><span class="titulo_bajada">Artículos relacionados con este servicio<span class="punto">.</span></span></h2></div>
+      <ul class="tarjetas is-tres">
+        <li class="tarjeta"><a href="https://blog.continuumhq.com/que-pasa-despues-del-discovery-que-construir" target="_blank" rel="noopener" class="tarjeta_enlace"><span class="tarjeta_marco"><img class="tarjeta_foto " src="assets/sobre/pizarra.jpg" alt="" loading="lazy"></span><span class="tarjeta_textos"><span class="tarjeta_tipo">Producto</span><span class="tarjeta_titulo">¿Qué pasa después del discovery?</span><span class="tarjeta_detalle">El desafío de acordar qué construir y qué preguntas siguen abiertas.</span></span></a></li>
+        <li class="tarjeta"><a href="https://blog.continuumhq.com/como-saber-si-lo-que-construimos-realmente-genera-valor" target="_blank" rel="noopener" class="tarjeta_enlace"><span class="tarjeta_marco"><img class="tarjeta_foto " src="assets/eventos/pendo-bice.jpg" alt="" loading="lazy"></span><span class="tarjeta_textos"><span class="tarjeta_tipo">Producto</span><span class="tarjeta_titulo">¿Cómo saber si lo que construimos genera valor?</span><span class="tarjeta_detalle">Datos y experimentación para decidir mejor, con BICE Vida y Pendo.</span></span></a></li>
+        <li class="tarjeta"><a href="https://blog.continuumhq.com/el-valor-de-recorrer-el-camino" target="_blank" rel="noopener" class="tarjeta_enlace"><span class="tarjeta_marco"><img class="tarjeta_foto " src="assets/eventos/9punto5.jpg" alt="" loading="lazy"></span><span class="tarjeta_textos"><span class="tarjeta_tipo">Diseño</span><span class="tarjeta_titulo">El valor de recorrer el camino</span><span class="tarjeta_detalle">Una reflexión sobre diseño, aprendizaje e inteligencia artificial después de 9punto5.</span></span></a></li>
+      </ul>
+      <a href="blog.html" class="enlace equipo_enlace">Ver todos los artículos<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+    </div>
+  </section>
+
   <section id="consultores" class="seccion is-clara is-consultores" aria-label="Consultores">
     <div class="contenedor is-seccion">
       <div class="encabezado"><h2 class="titulo">Consultores que lideran este servicio<span class="punto">.</span><span class="titulo_bajada">Conócelos y conversa con ellos<span class="punto">.</span></span></h2></div>
-      <div class="personas is-dos">
+      <!-- PENDIENTE: confirmar a estas tres personas -->
+      <div class="personas">
         <article class="persona"><div class="persona_marco"><img class="persona_foto" src="assets/equipo/daniela-rivas-medusa.jpg" alt="" loading="lazy"></div><div class="persona_datos"><h3 class="persona_nombre">Daniela Rivas</h3><p class="persona_cargo">Senior Manager</p><a href="https://www.linkedin.com/in/danielarivas/" target="_blank" rel="noopener" class="enlace persona_enlace" aria-label="LinkedIn de Daniela Rivas">LinkedIn<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div></article>
         <article class="persona"><div class="persona_marco"><img class="persona_foto" src="assets/equipo/daniela-ochoa-medusa.jpg" alt="" loading="lazy"></div><div class="persona_datos"><h3 class="persona_nombre">Daniela Ochoa</h3><p class="persona_cargo">Senior Product Designer</p><a href="https://www.linkedin.com/in/daniela-ochoa-in/" target="_blank" rel="noopener" class="enlace persona_enlace" aria-label="LinkedIn de Daniela Ochoa">LinkedIn<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div></article>
+        <article class="persona"><div class="persona_marco"><img class="persona_foto" src="assets/equipo/ricardo-alfaro-medusa.jpg" alt="" loading="lazy"></div><div class="persona_datos"><h3 class="persona_nombre">Ricardo Alfaro</h3><p class="persona_cargo">Payments Strategy &amp; Product Lead</p><a href="https://www.linkedin.com/in/ricardoalfarog/" target="_blank" rel="noopener" class="enlace persona_enlace" aria-label="LinkedIn de Ricardo Alfaro">LinkedIn<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a></div></article>
       </div>
       <a href="sobre-continuum.html#equipo" class="enlace equipo_enlace">Conoce el equipo<span class="flecha"><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg><svg class="flecha_icono" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
     </div>

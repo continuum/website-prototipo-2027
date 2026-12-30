@@ -322,6 +322,11 @@ html{overflow-anchor:none}
 .articulo_fondo::after{--v:rgba(255,255,255,.12);background:linear-gradient(var(--v) 1px,transparent 1px) 0 -1px/var(--c) var(--c),linear-gradient(90deg,var(--v) 1px,transparent 1px) -1px 0/var(--c) var(--c)}
 .is-blog .articulo_fondo::after{--v:rgba(11,15,28,.14)}
 .articulo.is-blog{--tono:var(--verde)}.articulo.is-estudio{--tono:var(--tinta)}.articulo.is-programa{--tono:var(--azul)}
+/* El color de cada cuadro sigue hasta el borde de la pantalla; el cuadro, su foto y su texto no se mueven */
+.is-conocimiento{overflow-x:clip}
+.articulo{border-image:linear-gradient(var(--tono),var(--tono)) 0 fill/0/0 100vw 0 0}
+.articulo.is-blog{border-image-outset:0 0 0 100vw}
+@media (max-width:760px){.articulo,.articulo.is-blog{border-image-outset:0 100vw}}
 @media (hover:hover){.articulo:hover .articulo_foto{scale:1.05}}
 /* tablet y celular: en las tres la foto va abajo, desde la cuarta fila */
 @media (max-width:1240px){
