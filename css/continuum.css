@@ -1150,3 +1150,84 @@ textarea.campo_control{resize:vertical}
   .aliados_pie{margin:-3rem -1rem 0}
   .aliados_enlace{padding:0 1rem}
 }
+
+/* ==========================================================================
+   Landing del Estudio de Billeteras Digitales (estudios.html)
+   ========================================================================== */
+.fuente{max-width:52rem;font-size:.9375rem;line-height:1.5;color:var(--gris-700)}
+.cifras + .fuente,.personas + .fuente{margin-top:-1.5rem;padding-bottom:2.5rem}
+.is-noche .fuente{color:var(--gris-400)}
+.boton.is-inicio{align-self:flex-start}
+[data-ediciones] .boton{flex:none;white-space:nowrap}
+/* cobertura: una barra por necesidad. Lo que falta para el 100% es el espacio abierto */
+.seccion.is-cobertura{padding-bottom:5rem}
+.cobertura{margin:0 -2.5rem;border-top:1px solid rgba(150,160,170,.22);border-bottom:1px solid rgba(150,160,170,.22)}
+.cobertura_fila{display:grid;grid-template-columns:15rem minmax(0,1fr) 5rem;column-gap:2rem;align-items:center;padding:1rem 2.5rem}
+.cobertura_fila + .cobertura_fila{border-top:1px solid rgba(150,160,170,.14)}
+.cobertura_nombre{font-size:1.1875rem;font-weight:600;letter-spacing:-.02em}
+.cobertura_detalle{grid-column:2;font-size:1rem;line-height:1.4;color:var(--gris-300)}
+.cobertura_barra{grid-column:1/3;grid-row:2;height:.5rem;margin-top:.75rem;background:linear-gradient(var(--gris-500),var(--gris-500)) 0 0/var(--valor) 100% no-repeat rgba(150,160,170,.16)}
+.cobertura_valor{grid-column:3;grid-row:1/3;justify-self:end;font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
+.is-abierta{background:rgba(0,202,84,.1)}
+.is-abierta .cobertura_barra{background-image:linear-gradient(var(--verde),var(--verde))}
+/* páginas del estudio */
+.hojas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -2.5rem -3rem;padding:0;list-style:none;border-top:1px solid var(--linea-2)}
+.hoja{padding:2rem;background:var(--niebla)}
+.hoja + .hoja{border-left:1px solid var(--linea-2)}
+.hoja_foto{width:100%;height:auto;box-shadow:0 .75rem 2rem rgba(11,15,28,.14)}
+.renglones.is-bajo-hojas{border-bottom:1px solid var(--linea-2)}
+.personas.is-cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+.is-cuatro .persona_datos{padding:1.25rem 1rem 1.75rem 1.5rem}
+.is-cuatro .persona_cargo{font-size:.9375rem}
+.is-cuatro .persona:nth-child(3) .persona_marco{background:var(--azul)}
+.is-cuatro .persona:nth-child(4) .persona_marco{background:var(--tinta)}
+/* ediciones: la portada es la opción del formulario. Al ir primero, corre el orden de los demás campos */
+@media (min-width:761px){
+  [data-ediciones] .campo:not(.is-ancho):nth-child(even){border-left:0}
+  [data-ediciones] .campo:not(.is-ancho):nth-child(odd){border-left:1px solid var(--linea-2)}
+}
+.ediciones{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding:.75rem 0 1rem}
+.edicion{position:relative;display:block;cursor:pointer}
+.edicion input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.edicion_caja{display:flex;flex-direction:column;height:100%;border:1px solid var(--linea-2);background:var(--blanco);transition:border-color .2s,box-shadow .2s}
+.edicion_portada{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.edicion_textos{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:.375rem .75rem;padding:1.25rem}
+.edicion_textos::before{content:"";width:1.25rem;height:1.25rem;margin-top:.125rem;border:1px solid var(--gris-700);transition:background-color .2s,border-color .2s}
+.edicion_nombre{font-size:1.1875rem;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.edicion_detalle{grid-column:2;font-size:1rem;line-height:1.45;color:var(--gris-700)}
+.edicion input:checked + .edicion_caja{border-color:var(--verde-oscuro);box-shadow:inset 0 0 0 1px var(--verde-oscuro)}
+.edicion input:checked + .edicion_caja .edicion_textos::before{border-color:var(--verde-oscuro);background:var(--verde-oscuro) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/1rem no-repeat}
+.edicion input:focus-visible + .edicion_caja{outline:2px solid var(--azul);outline-offset:2px}
+@media (hover:hover){.edicion:hover .edicion_caja{border-color:var(--tinta)}}
+@media (max-width:1100px){
+  .hoja{padding:1.25rem}
+  .ediciones{gap:1rem}
+  .edicion_textos{padding:1rem}
+  .personas.is-cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .is-cuatro .persona:nth-child(3){border-left:0}
+  .is-cuatro .persona:nth-child(n+3){border-top:1px solid var(--linea-2)}
+  .is-cuatro .persona_marco{aspect-ratio:4/3}
+}
+@media (max-width:760px){
+  .cobertura{margin:0 -1rem}
+  .cobertura_fila{grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;padding:1rem}
+  .cobertura_nombre{font-size:1.0625rem}
+  .cobertura_detalle{grid-column:1/3;grid-row:2;font-size:.9375rem}
+  .cobertura_barra{grid-column:1/3;grid-row:3;margin-top:.625rem}
+  .cobertura_valor{grid-column:2;grid-row:1;font-size:1.1875rem}
+  .hojas{grid-template-columns:minmax(0,1fr);margin:0 -1rem -3rem}
+  .hoja:nth-child(n+2){display:none}
+  .is-cuatro .persona:nth-child(2){border-left:1px solid var(--linea-2);border-top:0}
+  .is-cuatro .persona_marco{aspect-ratio:1}
+  .is-cuatro .persona_datos{padding:1rem .75rem 1.25rem 1rem}
+  .is-cuatro .persona_nombre{font-size:1.0625rem}
+  .is-cuatro .persona_cargo{font-size:.875rem}
+  /* en el teléfono cada edición es una fila, con la portada chica a la izquierda */
+  .ediciones{grid-template-columns:minmax(0,1fr);gap:.75rem}
+  .edicion_caja{flex-direction:row;align-items:center}
+  .edicion_portada{flex:none;width:7rem;align-self:stretch;aspect-ratio:auto;height:auto;object-position:20% 50%}
+  .edicion_portada.is-izquierda{object-position:4% 50%}
+  .edicion_textos{padding:.875rem}
+  .edicion_nombre{font-size:1.0625rem}
+  .edicion_detalle{grid-column:1/3;font-size:.875rem}
+}

@@ -28,6 +28,17 @@
     });
   }
 
+  /* ---------- Estudios: hay que elegir al menos una edición ---------- */
+  $$('[data-ediciones]').forEach(function (f) {
+    var opciones = $$('[name="ediciones"]', f);
+    var revisar = function () {
+      var hay = opciones.some(function (o) { return o.checked; });
+      opciones[0].setCustomValidity(hay ? '' : 'Elige al menos una edición.');
+    };
+    opciones.forEach(function (o) { o.addEventListener('change', revisar); });
+    revisar();
+  });
+
   /* ---------- Formularios ----------
      PROVISORIO: todavía no envían nada. Borrar este bloque al conectar cada formulario */
   $$('[data-sin-envio]').forEach(function (f) {

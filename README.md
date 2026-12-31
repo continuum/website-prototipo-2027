@@ -26,7 +26,7 @@ Cada push a `main` publica el sitio en Cloudflare Pages, con el flujo [`publicar
 
 ## Páginas
 
-Son 40, todas en la raíz del proyecto.
+Son 39, todas en la raíz del proyecto.
 
 | Sección | Archivos |
 |---|---|
@@ -35,7 +35,7 @@ Son 40, todas en la raíz del proyecto.
 | Industrias (6) | `banca-y-pagos`, `seguros`, `salud-e-isapres`, `afp-y-cajas-de-compensacion`, `transporte-y-energia`, `otras-industrias` |
 | Casos (11) | `casos` y 10 páginas `caso-*` |
 | Productos (2) | `10pay`, `10open` |
-| Conocimiento (9) | `conocimiento`, `blog`, `articulo-billeteras-digitales-y-agentes`, `estudios`, `estudio-de-billeteras-digitales`, `eventos`, `webinars`, `podcast-d-coding`, `glosario-de-medios-de-pago` |
+| Conocimiento (8) | `conocimiento`, `blog`, `articulo-billeteras-digitales-y-agentes`, `estudios`, `eventos`, `webinars`, `podcast-d-coding`, `glosario-de-medios-de-pago` |
 | Empresa (6) | `sobre-continuum`, `ecosistema-y-alianzas`, `partners`, `trabaja-con-nosotros`, `contacto`, `privacidad` |
 
 El menú y el pie están repetidos en cada página: si cambias uno, cámbialo en todas.
