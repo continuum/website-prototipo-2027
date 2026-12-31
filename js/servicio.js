@@ -154,7 +154,7 @@
 
   /* ---------- Portada ----------
      is-color: la retícula de frente y la figura del servicio armada con cuadros; el mouse enciende el que toca y al salir vuelve a su color.
-     is-mosaico: todas las páginas menos la Home. Luces verdes y azules, y la foto teñida con ellas, por cuadros; si hay varias fotos van pasando, y el mouse cierra el cuadro que toca */
+     is-mosaico: todas las páginas menos la Home. Luces verdes y azules, y la foto teñida con ellas, por cuadros; si hay varias fotos van pasando, y el mouse cierra el cuadro que toca. Con is-suelta (servicios e industrias) los cuadros además se abren y cierran solos */
   (function () {
     var zona = $('.portada'), lienzo = $('.portada_fondo, .portada_cuadros', zona), x = lienzo && lienzo.getContext('2d');
     if (!x) return;
@@ -233,6 +233,19 @@
       var BORDES = ['##..###..#', '#..####.##', '####..#..#'];
       var INI = zona.classList.contains('is-alta') ? 5 : 4; /* con el título más chico, la foto parte una columna antes */
       var forma = titulo.textContent.length % 3;
+      /* is-suelta (servicios e industrias): en vez de una forma fija, cada cuadro se abre y se cierra a su ritmo. Son pocos a la izquierda y cada vez más hacia la foto, así no se ve un corte.
+         Parte de los cuadros abiertos: en computador, por columna desde la primera; en celular y tablet vertical, por fila desde el título */
+      var SUELTA = zona.classList.contains('is-suelta'), LADO = [.12, .2, .28, .34, .42, .48, .58, .7, .84, .93, .97], ALTO = [.42, .64, .82, .92];
+      var semilla = titulo.textContent.split('').reduce(function (n, l) { return n + l.charCodeAt(0); }, 0) % 97; /* cada página, su propio dibujo */
+      function abre(z) { /* cuánto se ve el cuadro ahora, de 0 a 1 */
+        if (!SUELTA) return z.foto ? 1 : 0;
+        if (!z.parte) return 0;
+        /* .618 reparte los abiertos a lo largo de la columna (o de la fila, si la foto va arriba): nunca quedan todos juntos formando una línea */
+        var via = z.parada ? z.f : z.c, puesto = z.parada ? z.c : z.f, dura = 7 + 5 * azar(via + 3, 40), s = t / dura + azar(z.c + 9, z.f + 60 + semilla), n = Math.floor(s);
+        var toca = function (n) { return (azar(via + n * 17, 80 + semilla) + (puesto + 20) * .618) % 1 < z.parte ? 1 : 0; }, esta = toca(n), antes = toca(n - 1);
+        var u = limitar((s - n) * dura / 1.2); u = u * u * (3 - 2 * u);
+        return antes + (esta - antes) * u;
+      }
       function tratar(c) {
         var g = c.getContext('2d'), w = c.width, h = c.height, m, d, i, n = w * h, cuenta = [], suma = 0, verde = [], azul = [], bajo = 0, alta = 255;
         try { m = g.getImageData(0, 0, w, h); } catch (e) { g.globalCompositeOperation = 'color'; g.fillStyle = '#1C6C96'; g.fillRect(0, 0, w, h); return; } /* abierta como archivo suelto */
@@ -272,10 +285,15 @@
         var sobra = Math.ceil((titulo.offsetHeight + pie * 2) / l); /* filas que ocupa el título */
         var fin = x0 + largo + l * .15, y0 = m.top - lienzo.getBoundingClientRect().top + titulo.offsetTop - l * .12, y1 = y0 + titulo.offsetHeight + l * .24; /* alto que ocupa el título, con un poco de aire */
         for (f = 0; f < filas; f++) for (c = i0; c < i1; c++) {
-          var X = x0 + c * l, Y = alto - (f + 1) * l, si;
-          if (n === 14) si = c > INI + 8 || (c >= INI && FORMAS[forma][(filas - 1 - f) % 6].charAt(c - INI) === '#') && !(Y < y1 && Y + l > y0 && X < fin);
+          var X = x0 + c * l, Y = alto - (f + 1) * l, si, parte = 0;
+          if (SUELTA) {
+            if (n === 14) parte = Y < y1 && Y + l > y0 && X < fin ? 0 : c < 0 ? 0 : LADO[Math.min(c, LADO.length - 1)];
+            else parte = f < sobra ? 0 : ALTO[Math.min(f - sobra, ALTO.length - 1)];
+            si = parte > 0;
+          }
+          else if (n === 14) si = c > INI + 8 || (c >= INI && FORMAS[forma][(filas - 1 - f) % 6].charAt(c - INI) === '#') && !(Y < y1 && Y + l > y0 && X < fin);
           else si = f > sobra || f === sobra && BORDES[forma].charAt((c + 10) % 10) === '#';
-          celdas.push({ x: X, y: Y, c: c, f: f, foto: si, orden: n === 14 ? (i1 - 1 - c) / (i1 - INI) : (filas - 1 - f) / filas });
+          celdas.push({ x: X, y: Y, c: c, f: f, foto: si, parte: parte, parada: n !== 14, orden: n === 14 ? (i1 - 1 - c) / (i1 - INI) : (filas - 1 - f) / filas });
         }
         var izq = n === 14 ? x0 + INI * l : 0;
         return { l: l, x0: x0, i0: i0, i1: i1, filas: filas, celdas: celdas, x: izq, w: ancho - izq, h: n === 14 ? alto : alto - sobra * l };
@@ -292,6 +310,13 @@
         return c;
       }
       function trozo(de, X, Y, s) { /* un cuadro de la foto, a escala s desde su centro */
+        if (s <= 0) return;
+        if (X < plano.x - 1) { /* suelto a la izquierda de donde parte la foto: muestra otro trozo de su orilla, dos filas más allá */
+          var q = plano.l, r = lienzo.width / ancho, X2 = Math.min(ancho - q, 2 * plano.x - X - q), Y2 = (Y + 2 * q) % (plano.filas * q);
+          Y2 = Math.max(0, Math.min(plano.h - q, Y2));
+          x.drawImage(de, (X2 - plano.x) * r, Y2 * r, q * r, q * r, X + q * (1 - s) / 2, Y + q * (1 - s) / 2, q * s, q * s);
+          return;
+        }
         var l = plano.l, dpr = lienzo.width / ancho, L = (l + .5) * s, m = l * (1 - s) / 2;
         var a = Math.max(plano.x, X + m), b = Math.max(0, Y + m), A = Math.min(ancho, X + m + L) - a, H = Math.min(plano.h, Y + m + L) - b;
         if (A > 0 && H > 0) x.drawImage(de, (a - plano.x) * dpr, b * dpr, A * dpr, H * dpr, a, b, A, H);
@@ -309,15 +334,15 @@
         }
         var vieja = previa < 0 ? null : encuadre(previa);
         plano.celdas.forEach(function (z) {
-          var k = z.c + ',' + z.f, u = limitar((lista - .15 - z.orden * .7 - azar(z.c, z.f + 20 + va * 7) * .5) / .5);
-          if (z.foto && nueva) { /* la foto anterior se cierra en el fondo y la nueva se abre desde el centro del cuadro */
-            if (!vieja) { if (u) trozo(nueva, z.x, z.y, suave(u)); }
-            else if (u < .5) trozo(vieja, z.x, z.y, 1 - suave(u * 2)); else trozo(nueva, z.x, z.y, suave(u * 2 - 1));
+          var k = z.c + ',' + z.f, v = abre(z), hay = v > .5, u = limitar((lista - .15 - z.orden * .7 - azar(z.c, z.f + 20 + va * 7) * .5) / .5);
+          if (v && nueva) { /* la foto anterior se cierra en el fondo y la nueva se abre desde el centro del cuadro */
+            if (!vieja) { if (u) trozo(nueva, z.x, z.y, suave(u) * v); }
+            else if (u < .5) trozo(vieja, z.x, z.y, (1 - suave(u * 2)) * v); else trozo(nueva, z.x, z.y, suave(u * 2 - 1) * v);
           }
           calor[k] = limitar((calor[k] || 0) + dt * (encima(z.x, z.y, l) ? 7 : -2));
           if (calor[k]) { /* sobre la foto, el cuadro se abre y deja ver el fondo */
-            if (z.foto) x.globalCompositeOperation = 'destination-out'; else x.globalAlpha = calor[k] * .14;
-            x.fillStyle = SOBRE; centrado(z.x, z.y, l, z.foto ? suave(calor[k]) : 1); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+            if (hay) x.globalCompositeOperation = 'destination-out'; else x.globalAlpha = calor[k] * .14;
+            x.fillStyle = SOBRE; centrado(z.x, z.y, l, hay ? suave(calor[k]) : 1); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
           }
         });
         x.strokeStyle = SOBRE; x.globalAlpha = .14; x.lineWidth = 1; x.beginPath();

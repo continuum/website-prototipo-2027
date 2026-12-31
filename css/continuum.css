@@ -529,7 +529,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Frentes de trabajo: la figura a la izquierda y los cuatro frentes a la derecha. El alto no cambia al pasar de uno a otro */
 .muestra{position:relative;padding:0 1.5rem;background:var(--niebla);color:var(--tinta)}
-.contenedor.muestra_caja{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:clamp(30rem,70vh,42rem)}
+.contenedor.muestra_caja{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);height:clamp(38rem,70vh,42rem)} /* en pantallas bajas no se aprieta: la página hace scroll */
 .muestra_escena{position:relative;margin-left:-2.5rem;border-top:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2)}
 .muestra_lista{counter-reset:muestra;display:flex;flex-direction:column;margin:0 -2.5rem 0 0;padding:0;list-style:none;border-left:1px solid var(--linea-2);border-bottom:1px solid var(--linea-2)}
 .muestra_item{counter-increment:muestra;position:relative;flex:1 1 0;min-height:0;overflow:hidden;border-top:1px solid var(--linea-2)}
@@ -540,7 +540,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .muestra_detalle{margin-top:.75rem;padding:0 2rem 0 5rem;font-size:1.125rem;line-height:1.5;color:var(--gris-700)}
 .muestra_avance{display:none}
 /* cinco o seis subservicios: más alto y con nombres más chicos */
-.is-larga .contenedor.muestra_caja{height:clamp(34rem,78vh,46rem)}
+.is-larga .contenedor.muestra_caja{height:clamp(43rem,78vh,46rem)}
 .is-larga .muestra_nombre{font-size:1.375rem}
 .is-larga .muestra_boton{padding-top:1.375rem}
 .is-larga .muestra_boton::before{top:1.55rem}
@@ -566,6 +566,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .testimonio + .testimonio{border-color:rgba(255,255,255,.2)}
 .testimonio{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;height:clamp(34rem,82vh,46rem);padding:2.5rem}
 .testimonios_cabeza{grid-column:1/-1;padding:3rem max(4rem,50vw - 38.5rem)}
+/* industrias: encabezado sobre blanco, y antes un renglón vacío que cierra la lista */
+.testimonios_cabeza.is-blanca{background:var(--blanco);color:var(--tinta);border-top:1px solid var(--linea-2)}
+.seccion.is-pegada:has(+ .testimonios > .is-blanca){padding-bottom:5rem}
+.seccion.is-pegada:has(+ .testimonios > .is-blanca) .renglones{border-bottom:1px solid var(--linea-2)}
 .contenedor.muestra_cabeza{padding-top:3rem;padding-bottom:3rem}
 .testimonio:first-of-type{padding-left:max(4rem,50vw - 38.5rem)}
 .testimonio:nth-of-type(2){padding-right:max(4rem,50vw - 38.5rem)}
@@ -622,7 +626,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .portada.is-mosaico:nth-child(n){--filas:7;--cuadro:calc((100vw - 3rem)/10)}
   .is-mosaico .portada_titulo{max-width:none;font-size:7.4vw}
   .is-alta .portada_titulo{font-size:5.8vw}
-  .contenedor.muestra_caja{height:34rem}
+  .contenedor.muestra_caja{height:38rem}
 }
 @media (max-width:760px){
   /* celular: la figura va sobre el título */
@@ -880,6 +884,10 @@ html:has(.video[open]){overflow:hidden}
 .is-dato .renglon_enlace .renglon_detalle{flex:0 0 42%}
 .is-numerado .renglon{padding-left:5rem}
 .is-numerado .renglon::before{content:counter(renglon,decimal-leading-zero);position:absolute;left:2.5rem;top:2.35rem;font-family:var(--mono);font-size:.9375rem;font-weight:500;color:var(--verde-oscuro)}
+/* subservicios de industrias: todos del mismo alto, con espacio para dos líneas de texto */
+.renglones.is-parejo{display:grid;grid-auto-rows:1fr}
+.is-parejo .renglon{align-content:start}
+.is-parejo .renglon_detalle{min-height:3em}
 .is-frases .renglon:not(:has(.renglon_enlace)){display:block}
 .is-frases .renglon_detalle{font-size:1.5rem;line-height:1.35;letter-spacing:-.02em;color:var(--tinta)}
 /* casos: la lista en dos tercios y una foto del proyecto en el otro, de línea a línea */
