@@ -15,14 +15,16 @@
     });
   });
 
-  /* ---------- Glosario: busca en el término y en su definición, sin mirar tildes ---------- */
+  /* ---------- Glosario: busca en el término, su definición y sus sinónimos (data-sinonimos), sin mirar tildes.
+     Cada palabra se busca por separado y en singular: "billeteras digitales" encuentra "Billetera digital" ---------- */
   var glosario = $('[data-glosario]');
   if (glosario) {
     var simple = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
-    var terminos = $$('.termino', glosario).map(function (e) { return { e: e, texto: simple(e.textContent) }; });
+    var terminos = $$('.termino', glosario).map(function (e) { return { e: e, texto: simple(e.textContent + ' ' + (e.getAttribute('data-sinonimos') || '')) }; });
+    var singular = function (p) { return p.length < 4 ? p : p.replace(/([lrndzsj])es$|s$/, '$1'); };
     $('.glosario_busca', glosario).addEventListener('input', function () {
-      var q = simple(this.value.trim()), hay = 0;
-      terminos.forEach(function (t) { t.e.hidden = !!q && t.texto.indexOf(q) < 0; if (!t.e.hidden) hay++; });
+      var palabras = simple(this.value.trim()).split(/\s+/).map(singular), hay = 0;
+      terminos.forEach(function (t) { t.e.hidden = !palabras.every(function (p) { return t.texto.indexOf(p) >= 0; }); if (!t.e.hidden) hay++; });
       $$('.glosario_grupo', glosario).forEach(function (g) { g.hidden = !$('.termino:not([hidden])', g); });
       $('.glosario_vacio', glosario).hidden = hay > 0;
     });
